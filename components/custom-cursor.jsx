@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useRef } from 'react';
@@ -9,7 +10,10 @@ export default function CustomCursor() {
         const cursor = cursorRef.current;
         if (!cursor) return;
 
-        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+        const finePointer = window.matchMedia(
+            '(hover: hover) and (pointer: fine)'
+        );
+
         if (!finePointer.matches) return;
 
         let rafId = 0;
@@ -17,20 +21,29 @@ export default function CustomCursor() {
         let y = 0;
 
         const render = () => {
-            cursor.style.transform = `translate3d(${x - 12}px, ${y - 12}px, 0)`;
+            cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
             rafId = 0;
         };
 
         const onMove = (event) => {
-            x = event.clientX;
-            y = event.clientY;
-            cursor.style.opacity = '1';
+    x = event.clientX;
+    y = event.clientY;
 
-            if (!rafId) rafId = requestAnimationFrame(render);
-        };
+    const element = document.elementFromPoint(x, y);
+
+    console.log('Pointer target:', element);
+
+    cursor.style.opacity = '1';
+
+    if (!rafId) {
+        rafId = requestAnimationFrame(render);
+    }
+};
 
         const onLeave = (event) => {
-            if (event.relatedTarget === null) cursor.style.opacity = '0';
+            if (event.relatedTarget === null) {
+                cursor.style.opacity = '0';
+            }
         };
 
         const onBlur = () => {
@@ -45,13 +58,22 @@ export default function CustomCursor() {
             document.removeEventListener('pointermove', onMove);
             document.removeEventListener('mouseout', onLeave);
             window.removeEventListener('blur', onBlur);
+
             if (rafId) cancelAnimationFrame(rafId);
         };
     }, []);
 
     return (
-        <div ref={cursorRef} className="walkover-custom-cursor" aria-hidden="true">
-            <img src="/cursors/crosshair.svg" alt="" draggable={false} />
+        <div
+            ref={cursorRef}
+            className="walkover-custom-cursor"
+            aria-hidden="true"
+        >
+            <img
+                src="/cursors/crosshair.svg"
+                alt=""
+                draggable={false}
+            />
         </div>
     );
 }

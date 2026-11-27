@@ -630,9 +630,8 @@ body {
     }
 }
 
-/* =========================================================
-   WALKOVER CUSTOM CURSOR
-   ========================================================= */
+
+/* WALKOVER CUSTOM CURSOR */
 
 @media (hover: hover) and (pointer: fine) {
     html,
@@ -645,21 +644,19 @@ body {
         position: fixed;
         top: 0;
         left: 0;
-        width: 24px;
-        height: 24px;
-        z-index: 2147483647;
+        width: 32px;
+        height: 32px;
         pointer-events: none;
+        z-index: 99999;
         opacity: 0;
         will-change: transform;
     }
 
     .walkover-custom-cursor img {
         display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        user-select: none;
-        -webkit-user-drag: none;
+        width: 32px;
+        height: 32px;
+        pointer-events: none;
     }
 }
 
@@ -668,6 +665,7 @@ body {
         display: none !important;
     }
 }
+
 
 /* =========================================================
    MOBILE FLASHLIGHT
