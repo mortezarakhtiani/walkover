@@ -1,9 +1,9 @@
-
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
-import { useEffect, useState } from 'react';
-import { Play } from 'lucide-react';
+import {motion, AnimatePresence} from 'framer-motion';
+import {useEffect, useState} from 'react';
+import {Play} from 'lucide-react';
+import {CustomTitle} from "@/components/custom/title";
 
 const HowItWorks = () => {
     const [activeStep, setActiveStep] = useState(0);
@@ -128,13 +128,12 @@ const HowItWorks = () => {
                     className="mx-auto mb-12 max-w-3xl text-center sm:mb-8"
                 >
                     <motion.h2
-                        initial={{ opacity: 0, y: 25 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.7, ease: 'easeOut' }}
-                        viewport={{ once: true, amount: 0.3 }}
+                        initial={{opacity: 0, y: 25}}
+                        whileInView={{opacity: 1, y: 0}}
+                        transition={{duration: 0.7, ease: 'easeOut'}}
+                        viewport={{once: true, amount: 0.3}}
                         className="
                             relative
-                            font-iransans
                             text-2xl
                             font-black
                             text-white
@@ -160,7 +159,7 @@ const HowItWorks = () => {
 
                             <motion.span
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-0 text-red-500"
+                                className="pointer-events-none absolute inset-0 text-red-500 palatino-bold-text text-2xl sm:text-3xl md:text-4xl lg:text-5xl"
                                 animate={{
                                     x: [0, 0, -5, 4, -2, 0, 0],
                                     opacity: [0, 0, 0.85, 0.7, 0.4, 0, 0],
@@ -188,7 +187,7 @@ const HowItWorks = () => {
 
                             <motion.span
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-0 text-cyan-400"
+                                className="pointer-events-none absolute inset-0 text-cyan-400 palatino-bold-text text-2xl sm:text-3xl md:text-4xl lg:text-5xl"
                                 animate={{
                                     x: [0, 0, 5, -3, 2, 0, 0],
                                     opacity: [0, 0, 0.75, 0.5, 0.3, 0, 0],
@@ -214,9 +213,9 @@ const HowItWorks = () => {
 
                             {/* Main Text */}
 
-                            <span className="relative z-10">
+                            <CustomTitle className="relative z-10">
                                 جدیدترین ویدیوهای ما در یوتیوب
-                            </span>
+                            </CustomTitle>
                         </motion.span>
                     </motion.h2>
                 </motion.div>
@@ -267,19 +266,19 @@ const HowItWorks = () => {
                                     sm:py-2
 
                                     ${
-                                        isActive
-                                            ? `
+                                    isActive
+                                        ? `
                                                 border-white/20
                                                 bg-white/10
                                                 shadow-[0_0_20px_rgba(255,255,255,0.04)]
                                             `
-                                            : `
+                                        : `
                                                 border-white/[0.06]
                                                 bg-white/[0.03]
                                                 hover:border-white/20
                                                 hover:bg-white/[0.07]
                                             `
-                                    }
+                                }
                                 `}
                             >
                                 <span
@@ -288,19 +287,18 @@ const HowItWorks = () => {
                                         w-full
                                         whitespace-normal
                                         break-words
-                                        font-iransans
                                         text-[11px]
                                         font-semibold
                                         leading-5
                                         transition-colors
                                         duration-300
                                         sm:text-sm
-                                        md:text-base
+                                        md:text-[18px]
                                         ${
-                                            isActive
-                                                ? 'text-white'
-                                                : 'text-gray-500 group-hover:text-white/70'
-                                        }
+                                        isActive
+                                            ? 'text-white'
+                                            : 'text-gray-500 group-hover:text-white/70'
+                                    }
                                     `}
                                 >
                                     {step.title}
@@ -366,8 +364,8 @@ const HowItWorks = () => {
                                     src={activeItem.image}
                                     alt={activeItem.title}
                                     draggable={false}
-                                    initial={{ scale: 1 }}
-                                    animate={{ scale: 1 }}
+                                    initial={{scale: 1}}
+                                    animate={{scale: 1}}
                                     transition={{
                                         duration: 5,
                                         ease: 'linear',
@@ -384,7 +382,7 @@ const HowItWorks = () => {
 
                                 {/* Dark Overlay */}
 
-                                <div className="absolute inset-0 bg-black/25" />
+                                <div className="absolute inset-0 bg-black/25"/>
 
                                 {/* Cinematic Gradient */}
 
@@ -395,7 +393,7 @@ const HowItWorks = () => {
                                     from-black
                                     via-black/25
                                     to-transparent
-                                " />
+                                "/>
 
                                 {/* Vignette */}
 
@@ -403,7 +401,7 @@ const HowItWorks = () => {
                                     absolute
                                     inset-0
                                     bg-[radial-gradient(circle_at_center,transparent_30%,rgba(0,0,0,0.55)_100%)]
-                                " />
+                                "/>
 
                                 {/* Cinematic Glitch */}
 
@@ -575,8 +573,8 @@ const HowItWorks = () => {
                                 {/* Moving Light Sweep */}
 
                                 <motion.div
-                                    initial={{ y: '-120%' }}
-                                    animate={{ y: '550%' }}
+                                    initial={{y: '-120%'}}
+                                    animate={{y: '550%'}}
                                     transition={{
                                         duration: 6,
                                         repeat: Infinity,
@@ -602,7 +600,7 @@ const HowItWorks = () => {
                                     absolute
                                     inset-0
                                     bg-[radial-gradient(ellipse_at_50%_85%,rgba(220,38,38,0.12),transparent_55%)]
-                                " />
+                                "/>
 
                                 {/* Simple Play Icon */}
 
@@ -664,9 +662,9 @@ const HowItWorks = () => {
 
                                         {/* Simple Static Play Icon */}
 
-<div className="absolute inset-0 z-10 flex items-center justify-center">
-    <div
-        className="
+                                        <div className="absolute inset-0 z-10 flex items-center justify-center">
+                                            <div
+                                                className="
             flex
             size-16
             items-center
@@ -681,9 +679,9 @@ const HowItWorks = () => {
             sm:size-20
             md:size-24
         "
-    >
-        <Play
-            className="
+                                            >
+                                                <Play
+                                                    className="
                 ml-1
                 size-7
                 fill-white
@@ -691,9 +689,9 @@ const HowItWorks = () => {
                 sm:size-9
                 md:size-11
             "
-        />
-    </div>
-</div>
+                                                />
+                                            </div>
+                                        </div>
                                     </motion.div>
                                 </div>
 
@@ -713,7 +711,7 @@ const HowItWorks = () => {
                                         justify-between
                                         gap-5
                                     ">
-                                        <div className="max-w-xl" dir="rtl">
+                                        <div className="max-w-xl font-pouran" dir="rtl">
                                             <motion.h3
                                                 initial={{
                                                     opacity: 0,
@@ -760,7 +758,6 @@ const HowItWorks = () => {
                                                 }}
                                                 className="
                                                     mt-2
-                                                    font-iransans
                                                     text-xs
                                                     leading-6
                                                     text-white/65
@@ -831,7 +828,8 @@ const HowItWorks = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="
-                            font-iransans
+                        font-pouran
+                        text-[18px]
                             group
                             inline-flex
                             items-center
@@ -841,8 +839,6 @@ const HowItWorks = () => {
                             border-border
                             px-7
                             py-4
-                            text-sm
-                            font-bold
                             text-white
                             transition-all
                             duration-300
@@ -853,6 +849,7 @@ const HowItWorks = () => {
                             src="/icons/youtube.svg"
                             alt=""
                             className="
+
                                 size-5
                                 transition-transform
                                 duration-300

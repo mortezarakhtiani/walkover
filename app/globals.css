@@ -42,33 +42,6 @@
     font-display: swap;
 }
 
-/* B-Narm */
-@font-face {
-    font-family: 'b-narm';
-    src: url('/fonts/b-narm.ttf') format('truetype');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
-
-/* Kordi */
-@font-face {
-    font-family: 'Kordi';
-    src: url('/fonts/kordi.ttf') format('truetype');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
-
-/* Aref */
-@font-face {
-    font-family: 'Aref';
-    src: url('/fonts/aref.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
 /* IRANSansX */
 @font-face {
     font-family: 'IRANSansX';
@@ -110,11 +83,29 @@
     font-display: swap;
 }
 
-/* Zangar */
+/* Palatino */
 @font-face {
-    font-family: 'zangar';
-    src: url('/fonts/zangar.ttf') format('truetype');
+    font-family: 'palatino';
+    src: url('/fonts/palatino (1).woff') format('truetype');
     font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Palatino Bold */
+@font-face {
+    font-family: 'palatino-bold';
+    src: url('/fonts/palatino_bold.woff') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Pouran */
+@font-face {
+    font-family: 'pouran';
+    src: url('/fonts/Pouran.ttf') format('truetype');
+    font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
@@ -288,7 +279,8 @@
     --radius-sm: calc(var(--radius) - 4px);
 
     /* Fonts */
-    --font-sans: 'IRANSansX', 'Vazirmatn', sans-serif;
+    --font-sans: 'Pouran', sans-serif;
+    --font-pouran: 'Pouran', sans-serif;
     --font-cinzel: 'Cinzel', serif;
 
     /* Animations */
@@ -415,14 +407,15 @@ html {
     min-height: 100%;
     background: var(--background);
     scroll-behavior: smooth;
+    font-family: 'Pouran', sans-serif;
 }
 
 body {
     min-height: 100%;
     background: var(--background);
     color: var(--foreground);
-
-    font-family: 'IRANSansX', 'Vazirmatn', sans-serif;
+    font-family: 'Pouran', sans-serif;
+    font-weight: 400;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
 
@@ -430,22 +423,36 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-button,
-input,
-select,
-textarea {
-    font: inherit;
-}
-
 @layer base {
     * {
         @apply border-border outline-ring/50;
     }
 
+    html,
+    body {
+        font-family: 'Pouran', sans-serif;
+    }
+
     body {
         @apply bg-background text-foreground;
+        font-weight: 400;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font-family: 'Pouran', sans-serif;
     }
 }
+
+/*!* Form elements inherit the global font *!*/
+/*button,*/
+/*input,*/
+/*select,*/
+/*textarea {*/
+/*    font-family: inherit;*/
+/*}*/
 
 /* =========================================================
    TYPOGRAPHY UTILITIES
@@ -459,9 +466,18 @@ textarea {
     font-family: 'Cinzel', serif;
 }
 
-.zangar-text,
-.zangar-text * {
-    font-family: 'zangar', sans-serif !important;
+.palatino-text,
+.palatino-text * {
+    font-family: 'palatino', sans-serif !important;
+}
+
+.palatino-bold-text,
+.palatino-bold-text * {
+    font-family: 'palatino-bold', sans-serif !important;
+}
+
+.font-pouran {
+    font-family: 'Pouran', sans-serif !important;
 }
 
 /* =========================================================
@@ -678,3 +694,52 @@ textarea {
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
 }
+
+
+/* Desktop Flashlight Visibility */
+
+.flash-lit,
+.flash-glow {
+    opacity: 0;
+    transition: opacity 250ms ease;
+}
+
+.flashlight-active .flash-lit,
+.flashlight-active .flash-glow {
+    opacity: 1;
+}
+
+.store-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.store-background img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+.store-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.store-vignette {
+    z-index: 2;
+}
+
+.store-content {
+    z-index: 3;
+}
+
+

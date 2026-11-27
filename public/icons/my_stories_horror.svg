@@ -1,0 +1,62 @@
+
+<svg width="160" height="168" viewBox="0 0 120 126" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="My stories horror icon">
+
+  <!-- Bookmark -->
+  <polygon points="80,104 88,104 88,116 84,112 80,116" fill="#38BDF8"/>
+
+  <!-- Ruler -->
+  <rect x="94" y="18" width="7" height="86" fill="#EFE6D4"/>
+
+  <g stroke="#303030" stroke-width="1" fill="none">
+    <line x1="94" y1="30" x2="101" y2="30"/>
+    <line x1="94" y1="42" x2="101" y2="42"/>
+    <line x1="94" y1="54" x2="101" y2="54"/>
+    <line x1="94" y1="66" x2="101" y2="66"/>
+    <line x1="94" y1="78" x2="101" y2="78"/>
+    <line x1="94" y1="90" x2="101" y2="90"/>
+  </g>
+
+  <!-- Main door -->
+  <rect x="22" y="14" width="74" height="90" rx="5"
+        fill="#12101A" stroke="#EFE6D4" stroke-width="2"/>
+
+  <!-- Left shadow -->
+  <rect x="22" y="14" width="12" height="90" rx="4"
+        fill="#0A0A10"/>
+
+  <!-- Blue marks -->
+  <rect x="46" y="14" width="9" height="26" rx="4.5"
+        fill="#38BDF8"/>
+  <rect x="72" y="14" width="7" height="14" rx="3.5"
+        fill="#38BDF8"/>
+  <ellipse cx="50.5" cy="44" rx="2.5" ry="3.5"
+           fill="#38BDF8"/>
+
+  <!-- Scratches around the eye -->
+  <g stroke="#EFE6D4" stroke-width="1" fill="none" opacity="0.65">
+    <path d="M44 56 L38 50"/>
+    <path d="M46 52 L42 45"/>
+    <path d="M78 56 L84 50"/>
+    <path d="M76 52 L80 45"/>
+    <path d="M60 46 L60 40"/>
+  </g>
+
+  <!-- Eye -->
+  <path d="M44 58 Q61 42 78 58 Q61 74 44 58 Z"
+        fill="#EFE6D4" stroke="#38BDF8" stroke-width="1.5"/>
+
+  <!-- Blue iris -->
+  <circle cx="61" cy="58" r="8" fill="#38BDF8"/>
+
+  <!-- Pupil -->
+  <ellipse cx="61" cy="58" rx="2.2" ry="6.5"
+           fill="#050308"/>
+
+  <!-- Mouth / lower details -->
+  <g stroke="#EFE6D4" stroke-width="2"
+     stroke-linecap="round" opacity="0.85">
+    <line x1="44" y1="88" x2="78" y2="88"/>
+    <line x1="50" y1="95" x2="72" y2="95"/>
+  </g>
+
+</svg>

@@ -99,14 +99,14 @@ const Testimonials = () => {
 
                 <p
                     className="
-                    font-iransans
+                    font-pouran
                         mb-3
                         text-right
                         text-xs
                         font-medium
                         leading-6
                         text-muted-foreground
-                        sm:text-sm
+                        sm:text-[16px]
                         sm:leading-6
                     "
                 >
@@ -114,7 +114,7 @@ const Testimonials = () => {
                 </p>
 
                 <div className="text-right">
-                    <div className="text-sm font-semibold text-foreground">
+                    <div className="text-sm font-semibold text-foreground font-pouran">
                         {testimonial.name}
                     </div>
                 </div>

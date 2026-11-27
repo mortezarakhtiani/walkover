@@ -41,7 +41,7 @@ export function Card2({
         >
 
             <img
-                src="/icons/frame5.jpg"
+                src="/icons/frame55.jpg"
                 alt=""
                 aria-hidden="true"
                 className="

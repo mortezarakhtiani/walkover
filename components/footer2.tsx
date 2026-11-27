@@ -47,14 +47,14 @@ const Footer = () => {
               <Logo />
             </div>
 
-            <p className="mb-7 max-w-md text-sm leading-7 text-muted-foreground">
+            <p className="mb-7 max-w-md text-sm leading-7 text-muted-foreground font-pouran">
               داستان‌های عجیب، پرونده‌های مرموز و اتفاقاتی که شاید
               تا حالا درباره‌شون نشنیده باشی.
             </p>
 
             {/* شبکه‌های اجتماعی */}
             <div className="flex flex-col items-center gap-4">
-              <p className="text-sm font-medium text-foreground">
+              <p className="text-sm font-medium text-foreground font-pouran">
                 ما رو اینجاها هم دنبال کن 👀
               </p>
 
@@ -85,11 +85,11 @@ const Footer = () => {
 
         {/* پایین فوتر */}
         <div className="flex flex-col items-center justify-center gap-2 text-center">
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-muted-foreground font-pouran">
             © ۲۰۲۶ Walkover — همه حقوق محفوظ است.
           </p>
 
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-muted-foreground font-pouran">
             ساخته شده با ❤️ برای عاشقای داستان‌های عجیب
           </p>
         </div>

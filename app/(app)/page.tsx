@@ -29,10 +29,8 @@ export default function HomePage() {
         <div className={`landing-theme w-full`}>
             <Hero2/>
             <StoreSection
-                image="/images/store-section2.jpg"
-                imageAlt="Walkover"
                 title="ورود به فروشگاه"
-                description="در تاریکی چیزهایی منتظر توست که هیچ جای دیگر پیدا نمیکنی. درباز است، وارد شو"
+                description="در تاریکی چیزهایی منتظر توست که هیچ‌جای دیگر پیدا نمی‌کنی. در باز است، وارد شو."
             />
             <HowItWorks/>
             {/*<Features2/>*/}
