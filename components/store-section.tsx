@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { CustomTitle } from "@/components/custom/title";
 
-const STORE_BACKGROUND_IMAGE = "/videos/store-section.mp4";
+const STORE_BACKGROUND_IMAGE = "/images/store-section-new2.webp";
 
 interface StoreSectionProps {
   image?: string;
@@ -26,19 +26,15 @@ export default function StoreSection({
     <section className={`store-section bg-black ${className}`}>
       <div className="store-banner">
 
-        {/* Background Video */}
+        {/* Background Image */}
         <div className="store-background">
-          <video
+          <img
             className="store-background-image"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label={imageAlt}
-          >
-            <source src={image} type="video/mp4" />
-          </video>
+            src={image}
+            alt={imageAlt}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
 
         {/* Vignette */}
@@ -83,13 +79,13 @@ export default function StoreSection({
           isolation: isolate;
           container-type: inline-size;
 
-          background: transparent;
-          border: 1px solid rgba(200, 206, 212, .12);
+          background: #020304;
+          border: 1px solid rgba(200, 206, 212, 0.12);
           border-radius: clamp(16px, 2.6vw, 32px);
-          box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
         }
 
-        /* Background Video */
+        /* Background Image */
         .store-background {
           position: absolute;
           inset: 0;
@@ -115,7 +111,7 @@ export default function StoreSection({
           background: radial-gradient(
             ellipse at 40% 50%,
             transparent 30%,
-            rgba(2, 3, 4, .9) 100%
+            rgba(2, 3, 4, 0.9) 100%
           );
         }
 
@@ -138,7 +134,7 @@ export default function StoreSection({
           font-size: clamp(54px, 8cqw, 100px) !important;
           line-height: 1.5 !important;
 
-          text-shadow: 0 0 3cqw rgba(200, 206, 212, .25);
+          text-shadow: 0 0 3cqw rgba(200, 206, 212, 0.25);
         }
 
         /* Glitch Layers */
@@ -178,31 +174,31 @@ export default function StoreSection({
           }
 
           73% {
-            opacity: .8;
+            opacity: 0.8;
             clip-path: inset(10% 0 80% 0);
             transform: translateX(-8px);
           }
 
           74% {
-            opacity: .9;
+            opacity: 0.9;
             clip-path: inset(42% 0 45% 0);
             transform: translateX(8px);
           }
 
           75% {
-            opacity: .75;
+            opacity: 0.75;
             clip-path: inset(70% 0 15% 0);
             transform: translateX(-5px);
           }
 
           76% {
-            opacity: .9;
+            opacity: 0.9;
             clip-path: inset(25% 0 55% 0);
             transform: translateX(10px);
           }
 
           77% {
-            opacity: .6;
+            opacity: 0.6;
             clip-path: inset(55% 0 25% 0);
             transform: translateX(-10px);
           }
@@ -220,25 +216,25 @@ export default function StoreSection({
           }
 
           69% {
-            opacity: .8;
+            opacity: 0.8;
             clip-path: inset(35% 0 50% 0);
             transform: translateX(10px);
           }
 
           70% {
-            opacity: .95;
+            opacity: 0.95;
             clip-path: inset(12% 0 75% 0);
             transform: translateX(-12px);
           }
 
           71% {
-            opacity: .8;
+            opacity: 0.8;
             clip-path: inset(62% 0 18% 0);
             transform: translateX(7px);
           }
 
           72% {
-            opacity: .95;
+            opacity: 0.95;
             clip-path: inset(48% 0 35% 0);
             transform: translateX(-8px);
           }
@@ -254,7 +250,7 @@ export default function StoreSection({
           max-width: 38cqw;
 
           color: #cbcbcb;
-          font-family: 'Pouran', sans-serif;
+          font-family: "Pouran", sans-serif;
           font-size: 2.2cqw;
           font-weight: 300;
           line-height: 1.9;
@@ -266,7 +262,7 @@ export default function StoreSection({
           align-items: center !important;
           justify-content: center !important;
 
-          font-family: 'Pouran', sans-serif !important;
+          font-family: "Pouran", sans-serif !important;
 
           margin-top: 2.8cqw !important;
           padding: 1.5cqw 3cqw !important;
@@ -277,7 +273,7 @@ export default function StoreSection({
           background-color: rgb(28, 50, 112) !important;
           background-image: none !important;
 
-          border: 1px solid rgba(120, 145, 215, .45) !important;
+          border: 1px solid rgba(120, 145, 215, 0.45) !important;
           border-radius: 8px !important;
 
           color: #ccd0d7 !important;
@@ -290,16 +286,16 @@ export default function StoreSection({
           visibility: visible !important;
 
           transition:
-            background-color .25s ease,
-            box-shadow .25s ease,
-            border-color .25s ease,
-            transform .25s ease !important;
+            background-color 0.25s ease,
+            box-shadow 0.25s ease,
+            border-color 0.25s ease,
+            transform 0.25s ease !important;
         }
 
         .store-banner :global(a.store-hint:hover) {
           background-color: #1c3270 !important;
-          border-color: rgba(150, 172, 235, .8) !important;
-          box-shadow: 0 0 2.4cqw rgba(60, 95, 200, .45) !important;
+          border-color: rgba(150, 172, 235, 0.8) !important;
+          box-shadow: 0 0 2.4cqw rgba(60, 95, 200, 0.45) !important;
           transform: translateY(-2px);
         }
 
@@ -314,11 +310,11 @@ export default function StoreSection({
           }
 
           86%, 90% {
-            opacity: .2;
+            opacity: 0.2;
           }
 
           95% {
-            opacity: .65;
+            opacity: 0.65;
           }
         }
 
@@ -356,7 +352,7 @@ export default function StoreSection({
             background: radial-gradient(
               ellipse at 50% 35%,
               transparent 30%,
-              rgba(2, 3, 4, .9) 100%
+              rgba(2, 3, 4, 0.9) 100%
             );
           }
 

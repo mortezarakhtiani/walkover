@@ -215,7 +215,7 @@ const Hero = () => {
             className="
             h-12
             flex items-center justify-center gap-2
-            rounded-full
+            rounded-md
             border border-border
             bg-black/40
             px-5
@@ -278,6 +278,8 @@ const Hero = () => {
                         "
                     />
 
+                    <div className="pointer-events-none absolute inset-0 bg-black/75"/>
+
                     {/* Desktop Flashlight Image */}
 
                     {isDesktop && (
@@ -296,7 +298,7 @@ const Hero = () => {
                                 absolute -inset-[2%]
                                 h-[104%] w-[104%]
                                 object-cover object-center
-                                [filter:brightness(1.6)_contrast(1.1)_saturate(0.9)]
+                                [filter:brightness(1.4)_contrast(1.1)_saturate(0.9)]
                             "
                         />
                     )}
@@ -311,16 +313,16 @@ const Hero = () => {
                     )}
                 </motion.div>
 
-                {/* Cinematic Overlay */}
+                {/*/!* Cinematic Overlay *!/*/}
 
-                <div className="pointer-events-none absolute inset-0 bg-black/20"/>
+                {/*<div className="pointer-events-none absolute inset-0 bg-black/75"/>*/}
 
                 {/* Top Fade */}
 
                 <div
                     className="
                         pointer-events-none absolute inset-x-0 top-0
-                        h-[25%]
+                        h-[15%]
                         bg-gradient-to-b from-black/65 via-black/20 to-transparent
                     "
                 />
@@ -388,18 +390,18 @@ const Hero = () => {
 
                 {/* Bottom Gradients */}
 
-                <div
-                    className="
-                        pointer-events-none absolute inset-x-0 bottom-0
-                        h-[55%]
-                        bg-gradient-to-t from-black to-transparent
-                    "
-                />
+                {/*<div*/}
+                {/*    className="*/}
+                {/*        pointer-events-none absolute inset-x-0 bottom-0*/}
+                {/*        h-[55%]*/}
+                {/*        bg-gradient-to-t from-black to-transparent*/}
+                {/*    "*/}
+                {/*/>*/}
 
                 <div
                     className="
                         pointer-events-none absolute inset-x-0 bottom-0
-                        h-[48%]
+                        h-[30%]
                         bg-[linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.18)_20%,rgba(0,0,0,0.62)_52%,#000_88%)]
                     "
                 />
@@ -438,14 +440,14 @@ const Hero = () => {
                 >
                     <button
                         type="button"
-                        className="h-12 flex items-center justify-center gap-2 rounded-full border border-border bg-black/40 px-5 text-[16px] font-medium font-sans text-[#EFE6D4] transition-all duration-300 hover:bg-black/70 "
+                        className="h-12 flex items-center justify-center gap-2 rounded-md border border-border bg-black/40 px-5 text-[16px] font-medium font-sans text-[#EFE6D4] transition-all duration-300 hover:bg-black/70 "
                     >
                         <img
-                            src="/icons/youtube_horror_animation.svg"
+                            src="/icons/youtube.svg"
                             alt=""
                             width={32}
                             height={32}
-                            className="h-8 w-8 shrink-0 object-contain translate-y-[4px]"
+                            className="h-6 w-6 shrink-0 object-contain"
                             draggable={false}
                         />
                         <span>کانال یوتیوب</span>
@@ -453,14 +455,14 @@ const Hero = () => {
 
                     <button
                         type="button"
-                        className="h-12 flex items-center justify-center rounded-full border border-border bg-black/40 px-5 text-[16px] font-medium font-sans text-[#EFE6D4] transition-all duration-300 hover:bg-black/70 "
+                        className="h-12 flex items-center justify-center rounded-md border border-border bg-black/40 px-5 text-[16px] font-medium font-sans text-[#EFE6D4] transition-all duration-300 hover:bg-black/70 "
                     >
                         <span>فروشگاه</span>
                     </button>
 
                     <button
                         type="button"
-                        className=" h-12 flex items-center justify-center rounded-full border border-border bg-black/40 px-5 text-[16px] font-medium font-sans text-[#EFE6D4] transition-all duration-300 hover:bg-black/70 "
+                        className=" h-12 flex items-center justify-center rounded-md border border-border bg-black/40 px-5 text-[16px] font-medium font-sans text-[#EFE6D4] transition-all duration-300 hover:bg-black/70 "
                     >
                         <span>داستان‌های من</span>
                     </button>
@@ -497,7 +499,7 @@ const Hero = () => {
                                 delay: motionDisabled ? 0 : 0.5,
                                 ease,
                             }}
-                            className="mb-6 flex items-center justify-center gap-3 sm:mb-8"
+                            className="mb-2 flex items-center justify-center gap-3 sm:mb-3"
                         >
     <span
         className="
@@ -540,7 +542,7 @@ const Hero = () => {
                                 delay: motionDisabled ? 0 : 0.5,
                                 ease,
                             }}
-                            className="mb-6 flex items-center justify-center sm:mb-8"
+                            className="mb-2 flex items-center justify-center sm:mb-3"
                             style={{
                                 position: 'relative',
                                 isolation: 'isolate',
@@ -634,11 +636,11 @@ const Hero = () => {
 
                         <div
                             className="
-                                mx-auto mt-6
-                                flex w-full flex-col
-                                items-center justify-center gap-3
-                                sm:mt-7
-                            "
+    mx-auto mt-2
+    flex w-full flex-col
+    items-center justify-center gap-2
+    sm:mt-3
+"
                         >
                             <span className="block w-[220px] shrink-0 border-t border-white/20"/>
 

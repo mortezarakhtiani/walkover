@@ -1,11 +1,12 @@
+
 'use client';
 
-import {useState} from 'react';
-import {motion} from 'framer-motion';
-import {Card, CardContent} from '@/components/ui/card';
-import {Button} from '@/components/ui/button';
-import {Input} from '@/components/ui/input';
-import {Textarea} from '@/components/ui/textarea';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import {
     Form,
     FormControl,
@@ -14,20 +15,18 @@ import {
     FormLabel,
     FormMessage,
 } from '@/components/ui/form';
-import {useForm} from 'react-hook-form';
-import {zodResolver} from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import {Mail, Phone, MapPin} from 'lucide-react';
-import {toast} from 'sonner';
-import {CustomBadge} from '@/components/custom/badge';
-import {CustomSubtitle} from '@/components/custom/subtitle';
-import {CustomTitle} from '@/components/custom/title';
+import { Mail, Phone, MapPin } from 'lucide-react';
+import { toast } from 'sonner';
+import { CustomTitle } from '@/components/custom/title';
 
 const formSchema = z.object({
-    name: z.string().min(2, 'اسم‌ت رو حداقل دو حرف وارد کن'),
-    email: z.string().email('یه ایمیل معتبر وارد کن'),
-    subject: z.string().min(5, 'موضوع باید حداقل ۵ حرف داشته باشه'),
-    message: z.string().min(10, 'پیامت خیلی کوتاهه! حداقل ۱۰ حرف بنویس'),
+    name: z.string().min(2, 'نام باید حداقل شامل ۲ کاراکتر باشد.'),
+    email: z.string().email('لطفاً یک آدرس ایمیل معتبر وارد کنید.'),
+    subject: z.string().min(5, 'موضوع باید حداقل ۵ کاراکتر باشد.'),
+    message: z.string().min(10, 'متن پیام باید حداقل ۱۰ کاراکتر باشد.'),
 });
 
 const Contact = () => {
@@ -49,7 +48,7 @@ const Contact = () => {
         // شبیه‌سازی ارسال فرم
         await new Promise((resolve) => setTimeout(resolve, 1000));
 
-        toast('پیامت با موفقیت ارسال شد! ممنون که برامون نوشتی ❤️');
+        toast('پیام شما با موفقیت ثبت شد. از همراهی شما با Walkover سپاسگزاریم.');
 
         form.reset();
         setIsSubmitting(false);
@@ -85,21 +84,22 @@ const Contact = () => {
 
                     {/* اطلاعات تماس */}
                     <motion.div
-                        initial={{opacity: 0, y: 30}}
-                        whileInView={{opacity: 1, y: 0}}
-                        transition={{duration: 0.8}}
-                        viewport={{once: true}}
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8 }}
+                        viewport={{ once: true }}
                         className="space-y-8 text-right"
                     >
                         <div>
                             <CustomTitle className="mb-6 text-foreground dark:text-foreground">
-                                بیا با هم حرف بزنیم
+                                ارتباط با Walkover
                             </CustomTitle>
 
                             <p className="mb-8 leading-8 text-muted-foreground font-pouran text-[18px]">
-                                اگه درباره ویدیوها، داستان‌ها، پرونده‌های مرموز،
-                                فروشگاه یا هر چیز دیگه‌ای سوالی داری، راحت باش و برامون بنویس.
-                                حتی اگه فقط یه پیشنهاد کوچیک داری، خوشحال می‌شیم بشنویمش.
+                                در صورت وجود پرسش، پیشنهاد، انتقاد یا درخواست مرتبط با محتوا،
+                                داستان‌ها، پرونده‌های مرموز یا فروشگاه Walkover، می‌توانید از
+                                طریق فرم زیر با ما در ارتباط باشید. نظرات و پیشنهادهای شما به
+                                بهبود تجربه و محتوای Walkover کمک خواهد کرد.
                             </p>
                         </div>
 
@@ -107,16 +107,16 @@ const Contact = () => {
                             {contactInfo.map((info, index) => (
                                 <motion.div
                                     key={index}
-                                    initial={{opacity: 0, y: 20}}
-                                    whileInView={{opacity: 1, y: 0}}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
                                     transition={{
                                         duration: 0.6,
                                         delay: index * 0.1,
                                     }}
-                                    viewport={{once: true}}
+                                    viewport={{ once: true }}
                                     className="flex items-start gap-4 text-right"
                                 >
-                                    <info.icon className="mt-1 size-5 shrink-0 text-muted-foreground"/>
+                                    <info.icon className="mt-1 size-5 shrink-0 text-muted-foreground" />
 
                                     <div>
                                         <h4 className="mb-1 font-semibold text-foreground font-pouran">
@@ -126,7 +126,7 @@ const Contact = () => {
                                         {info.icon === Mail ? (
                                             <a
                                                 href={`mailto:${info.content}`}
-                                                className="whitespace-pre-line text-muted-foreground transition-colors hover:text-purple-500 font-pouran"
+                                                className="whitespace-pre-line text-muted-foreground transition-colors hover:text-primary font-pouran"
                                             >
                                                 {info.content}
                                             </a>
@@ -143,10 +143,10 @@ const Contact = () => {
 
                     {/* فرم تماس */}
                     <motion.div
-                        initial={{opacity: 0, y: 30}}
-                        whileInView={{opacity: 1, y: 0}}
-                        transition={{duration: 0.8}}
-                        viewport={{once: true}}
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8 }}
+                        viewport={{ once: true }}
                     >
                         <Card className="border-border/50">
                             <CardContent className="p-8">
@@ -163,19 +163,19 @@ const Contact = () => {
                                             <FormField
                                                 control={form.control}
                                                 name="name"
-                                                render={({field}) => (
+                                                render={({ field }) => (
                                                     <FormItem>
-                                                        <FormLabel>اسمت</FormLabel>
+                                                        <FormLabel>نام</FormLabel>
 
                                                         <FormControl>
                                                             <Input
-                                                                placeholder="مثلاً رضا"
+                                                                placeholder="نام و نام خانوادگی"
                                                                 className="text-right"
                                                                 {...field}
                                                             />
                                                         </FormControl>
 
-                                                        <FormMessage/>
+                                                        <FormMessage />
                                                     </FormItem>
                                                 )}
                                             />
@@ -183,9 +183,9 @@ const Contact = () => {
                                             <FormField
                                                 control={form.control}
                                                 name="email"
-                                                render={({field}) => (
+                                                render={({ field }) => (
                                                     <FormItem>
-                                                        <FormLabel>ایمیلت</FormLabel>
+                                                        <FormLabel>آدرس ایمیل</FormLabel>
 
                                                         <FormControl>
                                                             <Input
@@ -197,7 +197,7 @@ const Contact = () => {
                                                             />
                                                         </FormControl>
 
-                                                        <FormMessage/>
+                                                        <FormMessage />
                                                     </FormItem>
                                                 )}
                                             />
@@ -208,19 +208,19 @@ const Contact = () => {
                                         <FormField
                                             control={form.control}
                                             name="subject"
-                                            render={({field}) => (
+                                            render={({ field }) => (
                                                 <FormItem>
                                                     <FormLabel>موضوع</FormLabel>
 
                                                     <FormControl>
                                                         <Input
-                                                            placeholder="مثلاً یه پیشنهاد برای ویدیوهای بعدی"
+                                                            placeholder="موضوع پیام خود را وارد کنید"
                                                             className="text-right"
                                                             {...field}
                                                         />
                                                     </FormControl>
 
-                                                    <FormMessage/>
+                                                    <FormMessage />
                                                 </FormItem>
                                             )}
                                         />
@@ -229,31 +229,31 @@ const Contact = () => {
                                         <FormField
                                             control={form.control}
                                             name="message"
-                                            render={({field}) => (
+                                            render={({ field }) => (
                                                 <FormItem>
-                                                    <FormLabel>پیامت</FormLabel>
+                                                    <FormLabel>متن پیام</FormLabel>
 
                                                     <FormControl>
                                                         <Textarea
-                                                            placeholder="هرچی دوست داری بهمون بگی اینجا بنویس..."
+                                                            placeholder="متن پیام خود را بنویسید..."
                                                             className="min-h-[120px] resize-none text-right leading-7"
                                                             {...field}
                                                         />
                                                     </FormControl>
 
-                                                    <FormMessage/>
+                                                    <FormMessage />
                                                 </FormItem>
                                             )}
                                         />
 
-                                        {/* دکمه */}
+                                        {/* دکمه ارسال */}
                                         <Button
                                             size="lg"
                                             type="submit"
                                             className="w-full bg-[#1C3270] text-white hover:bg-[#16285C] active:bg-[#101E46]"
                                             disabled={isSubmitting}
                                         >
-                                            {isSubmitting ? 'داریم می‌فرستیم...' : 'ارسال پیام '}
+                                            {isSubmitting ? 'در حال ارسال...' : 'ارسال پیام'}
                                         </Button>
 
                                     </form>
@@ -269,4 +269,3 @@ const Contact = () => {
 };
 
 export default Contact;
-

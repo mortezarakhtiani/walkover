@@ -86,7 +86,7 @@
 /* Palatino */
 @font-face {
     font-family: 'palatino';
-    src: url('/fonts/palatino (1).woff') format('truetype');
+    src: url('/fonts/palatino (1).woff') format('woff');
     font-weight: 100 900;
     font-style: normal;
     font-display: swap;
