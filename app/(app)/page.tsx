@@ -1,6 +1,6 @@
 import type {Metadata, Viewport} from "next";
 import SiteLandingPage from "@/features/site-landing/SiteLandingPage";
-import Hero2 from "@/components/hero2"
+import Hero3 from "@/components/hero3"
 import StoreSection from "@/components/store-section"
 import Testimonials from "@/components/testimonails2"
 import HowItWorks from "@/components/how-it-works2"
@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 export default function HomePage() {
     return (
         <div className={`landing-theme w-full`}>
-            <Hero2/>
+            <Hero3/>
             <StoreSection
                 title="ورود به فروشگاه"
                 description="در تاریکی چیزهایی منتظر توست که هیچ‌جای دیگر پیدا نمی‌کنی. در باز است، وارد شو."

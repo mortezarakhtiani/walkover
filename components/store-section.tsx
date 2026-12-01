@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { CustomTitle } from "@/components/custom/title";
 
-const STORE_BACKGROUND_IMAGE = "/images/store-section-new2.webp";
+const STORE_BACKGROUND_IMAGE = "/images/a_delete_the_man.webp";
 
 interface StoreSectionProps {
   image?: string;

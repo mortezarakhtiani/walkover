@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walkover — Story, Horror, Crime</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Lora:ital@1&display=swap">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0b0a09;--bg-glow:#2a241c;
+  --title-color:#ece6d8;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--bg);overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.hero{
+  position:relative;height:100%;min-height:360px;
+  display:grid;place-items:center;overflow:hidden;cursor:crosshair;
+  background:radial-gradient(ellipse at 50% 45%,var(--bg-glow) 0%,var(--bg) 70%);
+}
+.bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;opacity:0;transition:opacity .4s ease}
+.bg.on{opacity:1}
+.bg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+
+.wrap{
+  --w:calc(min(88vw,1400px) * var(--scale,1));--pad:90px;
+  --th:calc(var(--w) * 0.17879);
+  --ty:calc(var(--pad) + var(--w) * .0538);
+  --mx:-999px;--my:-999px;--r:0px;
+  --glow:color-mix(in srgb,var(--title-color) 30%,transparent);
+  --mask-sharp:radial-gradient(circle at calc(var(--mx) + var(--pad)) calc(var(--my) + var(--pad)),transparent calc(var(--r) * .55),#000 var(--r)),radial-gradient(ellipse calc(var(--w) * 0.08) calc(var(--th) * 0.3) at calc(var(--pad) + var(--w) * 0.1 + var(--w) * .022 * cos(var(--t1))) calc(var(--ty) + var(--th) * 0.8 + var(--th) * .09 * sin(var(--t1))),transparent 30%,#000 100%),radial-gradient(ellipse calc(var(--w) * 0.07) calc(var(--th) * 0.45) at calc(var(--pad) + var(--w) * 0.38 + var(--w) * .022 * cos(var(--t2))) calc(var(--ty) + var(--th) * 0.35 + var(--th) * .09 * sin(var(--t2))),transparent 30%,#000 100%),radial-gradient(ellipse calc(var(--w) * 0.1) calc(var(--th) * 0.35) at calc(var(--pad) + var(--w) * 0.6 + var(--w) * .022 * cos(var(--t3))) calc(var(--ty) + var(--th) * 0.75 + var(--th) * .09 * sin(var(--t3))),transparent 30%,#000 100%),radial-gradient(ellipse calc(var(--w) * 0.09) calc(var(--th) * 0.5) at calc(var(--pad) + var(--w) * 0.85 + var(--w) * .022 * cos(var(--t4))) calc(var(--ty) + var(--th) * 0.55 + var(--th) * .09 * sin(var(--t4))),transparent 30%,#000 100%),radial-gradient(ellipse calc(var(--w) * 0.06) calc(var(--th) * 0.22) at calc(var(--pad) + var(--w) * 0.96 + var(--w) * .022 * cos(var(--t5))) calc(var(--ty) + var(--th) * 0.75 + var(--th) * .09 * sin(var(--t5))),transparent 30%,#000 100%),radial-gradient(ellipse calc(var(--w) * 0.08) calc(var(--th) * 0.22) at calc(var(--pad) + var(--w) * 0.5 + var(--w) * .022 * cos(var(--t6))) calc(var(--ty) + var(--th) * 0.85 + var(--th) * .09 * sin(var(--t6))),transparent 30%,#000 100%);
+  --mask-blur:radial-gradient(circle at calc(var(--mx) + var(--pad)) calc(var(--my) + var(--pad)),#000 calc(var(--r) * .55),transparent var(--r)),radial-gradient(ellipse calc(var(--w) * 0.08) calc(var(--th) * 0.3) at calc(var(--pad) + var(--w) * 0.1 + var(--w) * .022 * cos(var(--t1))) calc(var(--ty) + var(--th) * 0.8 + var(--th) * .09 * sin(var(--t1))),#000 30%,transparent 100%),radial-gradient(ellipse calc(var(--w) * 0.07) calc(var(--th) * 0.45) at calc(var(--pad) + var(--w) * 0.38 + var(--w) * .022 * cos(var(--t2))) calc(var(--ty) + var(--th) * 0.35 + var(--th) * .09 * sin(var(--t2))),#000 30%,transparent 100%),radial-gradient(ellipse calc(var(--w) * 0.1) calc(var(--th) * 0.35) at calc(var(--pad) + var(--w) * 0.6 + var(--w) * .022 * cos(var(--t3))) calc(var(--ty) + var(--th) * 0.75 + var(--th) * .09 * sin(var(--t3))),#000 30%,transparent 100%),radial-gradient(ellipse calc(var(--w) * 0.09) calc(var(--th) * 0.5) at calc(var(--pad) + var(--w) * 0.85 + var(--w) * .022 * cos(var(--t4))) calc(var(--ty) + var(--th) * 0.55 + var(--th) * .09 * sin(var(--t4))),#000 30%,transparent 100%),radial-gradient(ellipse calc(var(--w) * 0.06) calc(var(--th) * 0.22) at calc(var(--pad) + var(--w) * 0.96 + var(--w) * .022 * cos(var(--t5))) calc(var(--ty) + var(--th) * 0.75 + var(--th) * .09 * sin(var(--t5))),#000 30%,transparent 100%),radial-gradient(ellipse calc(var(--w) * 0.08) calc(var(--th) * 0.22) at calc(var(--pad) + var(--w) * 0.5 + var(--w) * .022 * cos(var(--t6))) calc(var(--ty) + var(--th) * 0.85 + var(--th) * .09 * sin(var(--t6))),#000 30%,transparent 100%);
+  position:relative;z-index:1;display:flow-root;width:var(--w);
+  animation:orbit1 17s steps(170) -0s infinite normal,orbit2 22s steps(220) -4s infinite reverse,orbit3 19s steps(190) -6s infinite normal,orbit4 24s steps(240) -12s infinite reverse,orbit5 18s steps(180) -12s infinite normal,orbit6 21s steps(210) -18s infinite reverse;
+}
+/* padded boxes: only the mask is animated, text effects are baked into the paint */
+.stack{
+  position:relative;margin:calc(var(--pad) * -1);padding:var(--pad);
+  -webkit-mask-image:var(--mask-sharp);mask-image:var(--mask-sharp);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+}
+.stack.ghost{
+  position:absolute;inset:calc(var(--pad) * -1);margin:0;pointer-events:none;
+  -webkit-mask-image:var(--mask-blur);mask-image:var(--mask-blur);
+  -webkit-mask-composite:source-over;mask-composite:add;
+}
+.welcome{
+  width:max-content;margin:0 0 1.2% 1.7%;
+  font:700 calc(var(--w) * .022)/1 "Inter","Helvetica Neue",Arial,sans-serif;
+  letter-spacing:-.01em;color:#e8e1d2;user-select:none;
+  filter:drop-shadow(0 0 5px var(--glow)) drop-shadow(0 0 12px color-mix(in srgb,var(--glow) 40%,transparent));
+}
+.welcome span{display:block}
+.rule{display:flex;align-items:center;gap:.3em;height:.6em;margin-top:.3em;opacity:.75}
+.rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.rule i:last-child{background:linear-gradient(270deg,transparent,currentColor)}
+.rule svg{height:.6em;width:1.2em;flex:none}
+.title{color:var(--title-color)}
+.title svg{display:block;width:100%;height:auto;overflow:visible;fill:currentColor}
+.tag{
+  margin:calc(var(--w) * .012) 0 0;text-align:right;
+  font:italic 400 calc(var(--w) * .022)/1.2 "Lora",Georgia,"Times New Roman",serif;
+  color:#e8e1d2;opacity:.92;
+  filter:drop-shadow(0 0 5px var(--glow)) drop-shadow(0 0 12px color-mix(in srgb,var(--glow) 40%,transparent));
+}
+.ghost .welcome,.ghost .tag{
+  filter:blur(calc(var(--w) * .006)) drop-shadow(0 0 6px var(--glow));
+}
+
+/* orbit of the blur patches (stepped, ~10 updates per second) */
+@property --t1{syntax:'<angle>';inherits:true;initial-value:0deg}
+@property --t2{syntax:'<angle>';inherits:true;initial-value:0deg}
+@property --t3{syntax:'<angle>';inherits:true;initial-value:0deg}
+@property --t4{syntax:'<angle>';inherits:true;initial-value:0deg}
+@property --t5{syntax:'<angle>';inherits:true;initial-value:0deg}
+@property --t6{syntax:'<angle>';inherits:true;initial-value:0deg}
+@keyframes orbit1{from{--t1:0deg}to{--t1:360deg}}
+@keyframes orbit2{from{--t2:0deg}to{--t2:360deg}}
+@keyframes orbit3{from{--t3:0deg}to{--t3:360deg}}
+@keyframes orbit4{from{--t4:0deg}to{--t4:360deg}}
+@keyframes orbit5{from{--t5:0deg}to{--t5:360deg}}
+@keyframes orbit6{from{--t6:0deg}to{--t6:360deg}}
+@media (prefers-reduced-motion:reduce){.wrap{animation:none}}
+
+/* film grain: a small tile layer, moved in steps */
+.grain{
+  position:absolute;left:-220px;top:-220px;z-index:3;pointer-events:none;
+  width:calc(100% + 440px);height:calc(100% + 440px);
+  opacity:.28;mix-blend-mode:overlay;will-change:transform;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 -.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain .6s steps(1) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0)}15%{transform:translate(-70px,40px)}
+  30%{transform:translate(50px,-80px)}45%{transform:translate(-40px,90px)}
+  60%{transform:translate(80px,30px)}75%{transform:translate(-90px,-50px)}
+  90%{transform:translate(30px,70px)}
+}
+.vignette{
+  position:absolute;inset:0;z-index:4;pointer-events:none;will-change:opacity;
+  background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%);
+  animation:flicker 5s infinite;
+}
+@keyframes flicker{
+  0%,100%{opacity:1}8%{opacity:.92}9%{opacity:1}
+  52%{opacity:.95}54%{opacity:1}81%{opacity:.9}83%{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.grain,.vignette{animation:none}}
+
+/* control panel */
+.picker{
+  position:fixed;z-index:10;left:max(14px,env(safe-area-inset-left,0px));
+  bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:9px;padding:11px 14px;border-radius:14px;
+  background:rgba(20,18,15,.78);border:1px solid rgba(255,255,255,.14);
+  font:600 12px/1 system-ui,sans-serif;color:#cfc8b8;cursor:default;
+}
+.picker .row{display:flex;align-items:center;gap:8px}
+.picker .row>span:first-child{min-width:96px}
+.picker .sw{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:var(--c);padding:0;cursor:pointer}
+.picker input[type=color]{width:26px;height:22px;padding:0;border:0;background:none;cursor:pointer}
+.picker input[type=range]{width:120px;accent-color:#c9b27a}
+.picker output{min-width:38px;text-align:right}
+.picker .btn{font:inherit;color:inherit;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);cursor:pointer}
+.picker .btn:hover{background:rgba(255,255,255,.14)}
+</style>
+</head>
+<body>
+<!-- WALKOVER outline (vector, one path) + baked glow / blur filters -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<path id="wkp" fill-rule="evenodd" d="M3449 16l-3 0-24 13-12 4-35 6-45-2-118-17-20-1-15 2-29 10-35 21-21 18-27 27-8 12 0 4 2 2 16 0 12 5 12 14 3 9 0 96-4 28-4 16-7 17-13 16-23 23-15 11-1 6 3 4 15 1 17 8 10 8 10 17 2 51-1 110-3 6-28 27-29 32-4 6 0 5 2 2 5 0 18-10 18-7 23-4 16 0 18 3 24 7 32 13 24 13 27 11 23 4 20-2 38-12 27-14 24-16 20-17 22-22 18-23 10-16 11-24 3-10-1-6-2-2-6 2-22 15-27 14-19 6-23 4-34 0-28-5-55-15-10-6-3-10 1-137 3-3 76 0 18-4 22-17 36-38 25-34 1-9-2-2-5 0-25 8-145 0-4-4-1-19 0-79 1-15 8-7 116 0 21-14 17-15 23-23 14-17 17-24 15-27 0-5zM5 108l-3 3 0 6 3 2 9 1 12 8 9 10 5 11 10 54 6 22 0 8 4 12 0 8 8 30 0 9 6 20 0 10 4 11 0 8 3 8 0 8 3 8 3 20 7 24 1 10 4 10 0 5 3 6 5 27 4 9 5 27 3 7 5 26 8 28 0 14-2 7-8 11-16 15 0 5 39 18 43 29 9 1 144-108 0-5-3-3-6-1-10-5-9-8-5-9 0-14 33-100 6-13 4-17 8-16 18-51 5-5 4 5 10 39 3 6 4 24 19 73 3 6 9 40 4 9 0 6 15 58 0 11-4 12-22 22-1 4 3 4 21 7 14 7 32 20 10 2 80-60 61-43 6-6 0-5-2-2-10-2-7-4-7-7-4-8-1-13 8-33 17-52 14-54 24-78 8-34 11-32 22-80 9-27 18-35 19-28 31-35 0-4-4-3-4 0-16 4-51 19-99 48-45 27 0 5 2 2 16 5 12 12 5 15-1 20-71 256-3 0-2-2-7-37-5-13-1-10-3-5-1-16-3-6 0-7-5-15-4-25-4-12-2-19-4-13-6-33 0-10-2-4-3-28-2-4 0-10-7-33-2-25-3-8 0-9-3-15 0-10-9-28-6-11-7-6-10 0-22 23-24 21-70 54-20 18 0 5 2 2 17 3 10 7 8 16-1 21-3 5-11 34-13 28-13 38-3 4-1 6-21 49-5 17-7 14-5 16-8 15-1 7-7 14-4 13-3 4-3-3-7-35-5-13-3-20-5-15 0-7-3-10 0-10-3-8-3-27-2-4 0-8-9-39 0-12-4-12-2-20-4-13-2-21-2-3 0-11-4-18-1-14 1-34 3-10 13-29 15-20 11-11-1-7-6-2-16 3-46 16-113 55zM1157 31l-28-12-24-4-18 0-28 3-44 12-42 21-20 12-34 24-31 27-18 19-1 5 3 3 11 0 14 6 7 7 4 8 2 20-5 23-7 17 0 4-18 56-3 4-10 4-8 0-31 6-17 6-23 11-13 9-9 9 0 4 3 3 34-2 36 7 13 6 4 4 0 5-49 136-30 70-14 22-12 15-14 14-21 16 1 6 21 7 25 16 16 16 12 18 7 0 37-29 92-58 22-16-1-7-16-6-12-12-4-11 0-20 10-44 17-52 14-50 5-14 5-3 11 0 41 12 65 25 10 5 5 5 9 56 6 53 8 52 4 16 16 28 13 13 20 14 12 6 8 0 9-13 32-37 60-55 1-4-2-4-13-2-9-5-7-7-6-11-7-22-12-66-11-85-4-20 0-10-4-19-6-58-9-55 0-10-11-89-5-15-9-16-14-15zM1044 138l4 3 12 25 13 39 6 34 8 68 1 18-3 3-19-1-20-5-9-4-43-11-6-6 4-18 9-22 24-77zM1352 19l-18 8-15 10-17 16 0 4 2 2 11 0 7 2 13 8 12 14 4 8 4 16 0 445-3 9-41 46-15 21 3 5 5 0 16-8 28-8 21-2 22 2 40 10 15 6 70 20 29 5 11-1 16-8 36-28 33-34 21-28 16-26 9-20 1-8-3-4-5 0-23 11-22 6-20 3-31 1-56-2-37-5-5-4-2-12 0-408 7-15 7-10 24-20 0-6-4-3-25-5-22-7-57-10-38-1zM1734 19l-25 15-18 17 3 5 7 0 9 3 11 9 9 15 4 18-1 455-7 13-12 12-17 14-1 4 3 3 19 4 18 11 19 20 10 20 4 4 4 1 4-2 12-13 47-43 40-31 13-8 0-7-16-6-11-11-8-16 0-179 3-5 11-7 7 4 7 7 12 22 60 135 30 73 15 16 16 24 5 14 0 14-7 14 1 5 3 2 5 0 16-5 21-12 23-19 51-49 18-15 2-5-3-5-10-5-10-10-29-39-58-100-18-38-19-34-9-12-23-22-12-9-15-8-4-5 0-4 7-10 32-36 55-58 83-78 12-13 3-6 0-4-3-3-19 1-21-6-16-8-39-33-3-1-4 2-32 34-33 27-20 13-1 5 3 3 8 1 8 4 11 12 3 7-1 16-6 11-46 57-14 15-41 53-11 11-2 0-2-6 0-188 5-13 7-10 13-14 9-6 2-7-3-3-8-1-42-15-43-9-28-1-13 2zM3656 9l-9 2-26 18-34 20-21 8-13 2-18 0-21-2-11-3-6 1-15 10-11 11-10 7-17 16-1 6 3 2 11 0 13 7 8 8 7 19 1 426-13 18-23 20-1 5 2 2 19 4 24 14 12 11 11 16 4 10 4 4 6-1 56-53 48-39 8-9-1-5-12-4-17-15-5-9-2-13 1-143 6-6 7-3 12 1 7 4 9 9 16 23 30 70 4 15 8 18 23 67 8 12 16 18 15 24 3 9 0 16-2 3 0 6 4 4 15-4 27-15 36-28 52-46 0-5-2-2-9-2-10-6-16-16-19-30-14-27-44-104-3-11 0-13 4-8-1-5-30-18-36-17-3-3 1-4 29-15 36-24 17-22 8-18 5-23-1-43-7-23-7-14-18-25-37-35-34-24zM3615 112l18 8 31 19 15 12 5 6 4 11 0 76-4 14-6 12-10 13-21 21-24 19-14 8-4-5 0-208 6-6zM2385 4l-12 1-29 15-29 18-55 38-27 21-34 31-19 24-4 10 0 361 3 19 4 12 9 15 20 21 30 21 41 22 46 19 21 6 12-1 19-12 91-72 80-57 6-9 2-8 0-340-5-23-11-20-19-25-40-35-41-27-33-16zM2343 113l14 1 28 16 31 25 7 10 4 10 0 360-4 9-8 6-11-1-8-3-36-21-7-6-26-16-17-20-6-16 0-311 4-10 14-18 11-10zM3054 35l-18 0-29-4-45-14-33-13-4 1-25 16-41 34-1 5 2 2 9 1 11 4 10 8 6 10 2 7 0 16-23 96-6 18-2 15-28 111-5 31-10 33-3 21-2 3-2 0-2-3-4-31-8-34-8-48-15-69-5-16-6-37-7-26-16-85-9-14-26-30-5-8-2-6 0-14 3-6 0-5-4-3-16 3-21 8-20 10-36 25-23 20-9 10 0 4 4 3 10-1 16 6 14 16 5 10 16 68 2 17 28 118 3 21 13 55 0 6 4 11 4 25 3 6 0 6 4 12 5 31 9 35 1 12 14 63 0 16-2 8-9 13-14 15 0 4 4 4 20 2 34-3 27-5 30-10 40-20 33-24 22-19 0-6-11-5-8-9 0-22 21-93 12-45 2-14 7-24 2-14 6-17 27-113 7-21 15-62 13-44 17-24 28-26 1-4z"/>
+<filter id="glow" x="-5%" y="-25%" width="110%" height="150%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="a"/>
+  <feComponentTransfer in="a" result="a2"><feFuncA type="linear" slope=".35"/></feComponentTransfer>
+  <feGaussianBlur in="SourceGraphic" stdDeviation="22" result="b"/>
+  <feComponentTransfer in="b" result="b2"><feFuncA type="linear" slope=".14"/></feComponentTransfer>
+  <feMerge><feMergeNode in="b2"/><feMergeNode in="a2"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="blurglow" x="-8%" y="-45%" width="116%" height="190%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceGraphic" stdDeviation="23.4" result="a"/>
+  <feGaussianBlur in="a" stdDeviation="8" result="b"/>
+  <feComponentTransfer in="b" result="b2"><feFuncA type="linear" slope=".3"/></feComponentTransfer>
+  <feMerge><feMergeNode in="b2"/><feMergeNode in="a"/></feMerge>
+</filter></defs></svg>
+
+<section class="hero" id="hero">
+  <div class="bg" id="bg"></div>
+  <h1 class="sr">Walkover — Story, Horror, Crime</h1>
+  <div class="wrap" id="wrap">
+    <div class="stack" aria-hidden="true">
+      <div class="welcome"><span>Welcome to</span><div class="rule"><i></i><svg viewBox="0 0 24 12"><path d="M12 1 13.3 5 17.5 6 13.3 7 12 11 10.7 7 6.5 6 10.7 5Z" fill="currentColor"/><circle cx="3" cy="6" r="1" fill="currentColor"/><circle cx="21" cy="6" r="1" fill="currentColor"/></svg><i></i></div></div>
+      <div class="title"><svg viewBox="0 0 3904 698"><g filter="url(#glow)"><use href="#wkp"/></g></svg></div>
+      <p class="tag">Story , Horror , Crime</p>
+    </div>
+    <div class="stack ghost" aria-hidden="true">
+      <div class="welcome"><span>Welcome to</span><div class="rule"><i></i><svg viewBox="0 0 24 12"><path d="M12 1 13.3 5 17.5 6 13.3 7 12 11 10.7 7 6.5 6 10.7 5Z" fill="currentColor"/><circle cx="3" cy="6" r="1" fill="currentColor"/><circle cx="21" cy="6" r="1" fill="currentColor"/></svg><i></i></div></div>
+      <div class="title"><svg viewBox="0 0 3904 698"><g filter="url(#blurglow)"><use href="#wkp"/></g></svg></div>
+      <p class="tag">Story , Horror , Crime</p>
+    </div>
+  </div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+</section>
+<div class="picker" id="picker">
+  <div class="row"><span>Walkover color</span>
+    <button class="sw" style="--c:#ece6d8" data-c="#ece6d8" aria-label="Bone"></button>
+    <button class="sw" style="--c:#e2b563" data-c="#e2b563" aria-label="Gold"></button>
+    <button class="sw" style="--c:#b3262e" data-c="#b3262e" aria-label="Blood red"></button>
+    <input type="color" id="color" value="#ece6d8" aria-label="Custom color">
+  </div>
+  <div class="row"><span>Text size</span>
+    <input type="range" id="size" min="40" max="140" step="1" value="100" aria-label="Text size">
+    <output id="sizeOut">100%</output>
+  </div>
+  <div class="row"><span>Background</span>
+    <label class="btn">Choose image<input type="file" id="bgfile" accept="image/*" hidden></label>
+    <button class="btn" id="bgclear" type="button">Clear</button>
+  </div>
+</div>
+<script>
+(function(){
+  var root=document.documentElement,hero=document.getElementById('hero'),wrap=document.getElementById('wrap');
+  var R=56,scale=1,px=0,py=0,pend=false,snap=true;
+  var tx=0,ty=0,x=0,y=0,r=0,tr=0,running=false;
+  function loop(){
+    if(pend){
+      var b=wrap.getBoundingClientRect();
+      tx=px-b.left;ty=py-b.top;pend=false;
+      if(snap){x=tx;y=ty;snap=false}
+    }
+    x+=(tx-x)*.25;y+=(ty-y)*.25;r+=(tr-r)*.2;
+    wrap.style.setProperty('--mx',x.toFixed(1)+'px');
+    wrap.style.setProperty('--my',y.toFixed(1)+'px');
+    wrap.style.setProperty('--r',r.toFixed(1)+'px');
+    if(pend||Math.abs(tx-x)>.1||Math.abs(ty-y)>.1||Math.abs(tr-r)>.1){requestAnimationFrame(loop)}else{running=false}
+  }
+  function kick(){if(!running){running=true;requestAnimationFrame(loop)}}
+  function move(e){px=e.clientX;py=e.clientY;pend=true;tr=R*scale;kick()}
+  hero.addEventListener('pointermove',move);
+  hero.addEventListener('pointerdown',move);
+  hero.addEventListener('pointerleave',function(){tr=0;snap=true;kick()});
+
+  var input=document.getElementById('color');
+  function applyColor(c){
+    root.style.setProperty('--title-color',c);input.value=c;
+    try{localStorage.setItem('walkover-color',c)}catch(e){}
+  }
+  try{var s=localStorage.getItem('walkover-color');if(s)applyColor(s)}catch(e){}
+  input.addEventListener('input',function(){applyColor(input.value)});
+  var picker=document.getElementById('picker');
+  picker.addEventListener('click',function(e){
+    var c=e.target.getAttribute&&e.target.getAttribute('data-c');if(c)applyColor(c);
+  });
+
+  var size=document.getElementById('size'),sizeOut=document.getElementById('sizeOut');
+  function setScale(v){
+    scale=v/100;root.style.setProperty('--scale',scale);
+    size.value=v;sizeOut.textContent=v+'%';
+    try{localStorage.setItem('walkover-size',v)}catch(e){}
+  }
+  size.addEventListener('input',function(){setScale(+size.value)});
+  try{var sv=localStorage.getItem('walkover-size');if(sv)setScale(+sv)}catch(e){}
+
+  var bg=document.getElementById('bg'),file=document.getElementById('bgfile');
+  file.addEventListener('change',function(){
+    var f=file.files&&file.files[0];if(!f)return;
+    var fr=new FileReader();
+    fr.onload=function(){bg.style.backgroundImage='url("'+fr.result+'")';bg.classList.add('on')};
+    fr.readAsDataURL(f);
+  });
+  document.getElementById('bgclear').addEventListener('click',function(){bg.classList.remove('on');file.value=''});
+})();
+</script>
+</body>
+</html>

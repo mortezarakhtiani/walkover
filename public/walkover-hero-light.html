@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Walkover — Story, Horror, Crime</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@700&text=Welcome%20to&display=swap">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Lora:ital@1&text=Story%20%2CHorrCime&display=swap">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0b0a09;
+            --bg-glow: #2a241c;
+            --scale: 1;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        *, *::before, *::after {
+            box-sizing: inherit
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0
+        }
+
+        body {
+            background: var(--bg);
+            overflow: hidden
+        }
+
+        .sr {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap
+        }
+
+        .hero {
+    position: relative;
+    height: 100%;
+    min-height: 360px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+     /*cursor: none !important;*/
+    background: transparent !important;
+}
+
+        .bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url('/images/Vintage.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 1;
+}
+
+.bg::after {
+    display: none;
+}
+
+        .wrap {
+            --w: calc(min(88vw, 1400px) * var(--scale));
+            position: relative;
+            z-index: 1;
+            width: var(--w);
+            height: calc(var(--w) * .286)
+        }
+
+        #cv {
+            position: absolute;
+            left: -60px;
+            top: -60px;
+            width: calc(100% + 120px);
+            height: calc(100% + 120px);
+            pointer-events: none
+        }
+
+        /*!* grain: plain alpha noise tile moved on the compositor (no blend modes) *!*/
+        /*.grain{position:absolute;left:-140px;top:-140px;right:-140px;bottom:-140px;z-index:3;pointer-events:none;*/
+        /*  opacity:.14;will-change:transform;animation:grain .6s steps(1) infinite}*/
+        /*@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-60px,30px)}40%{transform:translate(40px,-70px)}*/
+        /*  60%{transform:translate(70px,50px)}80%{transform:translate(-50px,-40px)}}*/
+        .vignette {
+    display: none !important;
+}
+
+        /*@media (prefers-reduced-motion:reduce){.grain{animation:none}}*/
+        .picker {
+            position: fixed;
+            z-index: 10;
+            left: max(14px, env(safe-area-inset-left, 0px));
+            bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding: 11px 14px;
+            border-radius: 14px;
+            background: rgba(20, 18, 15, .85);
+            border: 1px solid rgba(255, 255, 255, .14);
+            font: 600 12px/1 system-ui, sans-serif;
+            color: #cfc8b8;
+            /*cursor: default*/
+        }
+
+        .picker .row {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .picker .row > span:first-child {
+            min-width: 96px
+        }
+
+        .picker .sw {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, .3);
+            background: var(--c);
+            padding: 0;
+            cursor: pointer
+        }
+
+        .picker input[type=color] {
+            width: 26px;
+            height: 22px;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer
+        }
+
+        .picker input[type=range] {
+            width: 120px;
+            accent-color: #c9b27a
+        }
+
+        .picker output {
+            min-width: 38px;
+            text-align: right
+        }
+
+        .picker .btn {
+            font: inherit;
+            color: inherit;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, .22);
+            background: rgba(255, 255, 255, .06);
+            cursor: pointer
+        }
+
+        .picker .btn:hover {
+            background: rgba(255, 255, 255, .14)
+        }
+
+        html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.hero,
+.bg,
+.wrap,
+section {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Center the complete title composition */
+.hero {
+    position: relative;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    overflow: hidden;
+}
+
+/* Keep background canvas out of the layout flow */
+#bgcv {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    /*pointer-events: none;*/
+}
+
+/* Center the complete logo and text as one unit */
+.wrap {
+    position: relative;
+    z-index: 1;
+    width: min(88vw, 1400px);
+    height: calc(min(88vw, 1400px) * 0.286);
+    margin: 0 auto;
+    flex: 0 1 auto;
+}
+    </style>
+</head>
+<body>
+<section class="hero" id="hero">
+    <div class="bg on" id="bg"></div>
+    <canvas id="bgcv" aria-hidden="true"></canvas>
+
+    <h1 class="sr">Walkover — Story, Horror, Crime</h1>
+
+    <div class="wrap" id="wrap">
+        <canvas id="cv" aria-hidden="true"></canvas>
+    </div>
+</section>
+<!--<div class="picker" id="picker">-->
+<!--    <div class="row"><span>Walkover color</span>-->
+<!--        <button class="sw" style="&#45;&#45;c:#ece6d8" data-c="#ece6d8" aria-label="Bone"></button>-->
+<!--        <button class="sw" style="&#45;&#45;c:#e2b563" data-c="#e2b563" aria-label="Gold"></button>-->
+<!--        <button class="sw" style="&#45;&#45;c:#b3262e" data-c="#b3262e" aria-label="Blood red"></button>-->
+<!--        <input type="color" id="color" value="#ece6d8" aria-label="Custom color">-->
+<!--    </div>-->
+<!--    <div class="row"><span>Text size</span>-->
+<!--        <input type="range" id="size" min="40" max="140" step="1" value="100" aria-label="Text size">-->
+<!--        <output id="sizeOut">100%</output>-->
+<!--    </div>-->
+<!--    <div class="row"><span>Background</span>-->
+<!--        <label class="btn">Choose image<input type="file" id="bgfile" accept="image/*" hidden></label>-->
+<!--        <button class="btn" id="bgclear" type="button">Clear</button>-->
+<!--    </div>-->
+<!--</div>-->
+<script>
+    (function () {
+        "use strict";
+        /* Glyph outline traced for the WALKOVER lettering (3416 x 662 units) */
+
+        var pendingX = 0;
+        var pendingY = 0;
+        var GW = 3416, GH = 662,
+            PATH = new Path2D("M61 131Q46 140 45 142Q44 143 44 145Q45 147 50 149Q56 152 60 155Q65 158 68 162Q71 165 73 170Q75 175 90 245Q104 315 105 319Q105 324 110 345Q114 367 125 412Q137 456 143 487Q150 517 151 526Q153 534 152 541Q151 548 149 554Q146 559 141 565Q136 571 135 572Q135 573 135 575Q136 576 151 584Q166 592 184 603Q200 614 203 615Q206 616 208 616Q210 616 213 615Q215 615 225 608Q234 601 258 588Q282 575 296 566Q309 556 314 552Q318 547 323 541Q327 535 328 529Q330 523 330 519Q330 515 327 502Q325 489 325 481Q325 474 328 452Q331 430 333 421Q335 412 341 393Q347 374 357 348Q368 322 369 320Q370 319 371 320Q372 321 375 327Q377 334 381 346Q384 358 393 399Q402 440 405 461Q408 482 411 492Q414 504 416 516Q419 529 419 537Q420 546 419 556Q419 566 415 573Q411 579 411 581Q411 583 412 584Q413 586 415 587Q417 588 430 595Q442 601 457 609Q472 617 474 617Q476 617 481 615Q485 614 542 572Q599 530 602 527Q605 524 605 522Q605 521 604 519Q604 518 596 514Q589 510 587 508Q584 505 582 502Q581 499 580 496Q580 492 580 488Q581 484 584 471Q587 458 597 426Q607 395 638 286Q669 178 673 165Q677 153 685 137Q694 122 701 110Q709 98 721 85Q732 72 733 69Q734 67 733 65Q733 64 731 63Q730 62 726 62Q722 63 709 66Q696 70 684 75Q671 80 656 87Q641 93 613 107Q585 121 571 129Q557 137 551 142Q545 146 544 148Q544 149 545 151Q545 153 553 156Q561 160 565 165Q569 169 570 174Q572 180 572 188Q572 196 560 239Q549 282 536 328Q523 373 519 385Q516 396 515 398Q513 400 513 401Q512 401 511 401Q510 400 509 399Q508 397 503 378Q497 358 496 352Q496 346 489 318Q483 290 478 264Q473 236 462 166Q451 96 449 90Q448 84 445 78Q442 71 440 68Q438 66 435 64Q433 62 430 61Q427 60 424 61Q422 62 412 72Q402 82 393 90Q384 97 354 121Q323 145 315 153Q307 161 306 162Q306 164 307 166Q308 167 315 170Q323 172 325 174Q328 175 330 177Q331 179 334 185Q336 191 336 198Q336 206 332 218Q328 230 320 247Q313 264 305 287Q297 310 281 348Q265 387 262 391Q259 396 254 398Q250 401 247 400Q244 400 241 397Q238 393 236 388Q234 382 232 374Q230 364 215 278Q199 192 197 171Q195 150 196 138Q197 127 201 116Q205 104 208 98Q211 92 220 81Q230 69 230 67Q231 66 230 64Q230 62 229 61Q228 61 226 60Q224 60 218 61Q211 62 203 64Q195 66 184 70Q174 75 154 84Q134 93 105 107Q76 122 61 131ZM3013 63Q3012 61 3009 60Q3006 60 2998 64Q2988 69 2981 71Q2973 74 2967 75Q2960 76 2953 77Q2946 77 2935 77Q2924 77 2910 76Q2897 74 2849 68Q2801 61 2794 61Q2788 61 2781 62Q2775 63 2768 65Q2762 67 2754 70Q2747 73 2734 82Q2720 90 2712 97Q2704 104 2694 113Q2685 122 2681 127Q2677 132 2675 136Q2673 139 2673 142Q2673 144 2675 145Q2677 146 2683 147Q2690 148 2692 150Q2695 151 2698 154Q2701 157 2703 162Q2705 168 2706 175Q2707 182 2707 191Q2707 200 2706 214Q2705 230 2702 248Q2699 267 2698 272Q2697 278 2694 284Q2692 291 2689 296Q2687 302 2681 311Q2675 320 2670 327Q2666 334 2661 340Q2656 346 2655 348Q2654 351 2655 353Q2656 355 2661 357Q2666 359 2671 363Q2675 367 2681 376Q2686 384 2689 391Q2692 398 2693 405Q2694 412 2696 436Q2698 461 2699 488Q2699 515 2699 519Q2698 522 2697 525Q2696 528 2679 546Q2663 564 2656 572Q2649 580 2648 583Q2647 586 2647 588Q2648 590 2650 591Q2651 591 2653 591Q2654 591 2665 586Q2676 581 2682 579Q2688 577 2698 576Q2707 575 2714 575Q2720 575 2730 577Q2740 579 2746 581Q2752 583 2766 589Q2781 594 2798 603Q2816 611 2821 612Q2826 614 2836 616Q2846 617 2854 616Q2862 616 2872 613Q2882 610 2888 608Q2894 606 2908 599Q2920 592 2930 586Q2938 580 2944 576Q2950 572 2960 561Q2971 551 2982 537Q2993 524 2998 516Q3002 508 3006 500Q3009 491 3011 486Q3012 481 3011 479Q3011 478 3010 477Q3009 476 3006 476Q3004 477 2990 484Q2976 492 2967 495Q2958 499 2950 501Q2942 503 2930 504Q2918 504 2908 504Q2898 503 2879 498Q2860 493 2852 490Q2844 486 2841 483Q2837 480 2835 477Q2832 473 2831 469Q2829 465 2828 457Q2827 448 2828 426Q2830 402 2832 394Q2835 386 2838 383Q2841 380 2844 379Q2848 377 2857 375Q2866 373 2871 372Q2876 372 2886 369Q2897 367 2904 364Q2910 361 2917 356Q2924 351 2929 346Q2934 342 2940 336Q2945 330 2951 321Q2956 313 2958 308Q2960 304 2962 298Q2963 292 2966 285Q2968 279 2969 277Q2969 275 2969 274Q2968 272 2967 272Q2966 271 2959 271Q2952 271 2946 269Q2938 266 2930 265Q2920 264 2895 263Q2870 262 2861 261Q2852 260 2850 259Q2846 258 2841 255Q2836 251 2834 246Q2831 240 2829 232Q2828 224 2827 218Q2827 212 2829 203Q2830 195 2832 192Q2834 190 2837 187Q2841 184 2845 183Q2848 181 2851 181Q2854 181 2857 180Q2860 180 2878 178Q2896 177 2908 175Q2920 173 2924 170Q2930 168 2935 164Q2940 160 2950 151Q2960 141 2968 133Q2976 124 2983 116Q2989 108 2994 101Q2999 94 3006 82Q3012 70 3013 68Q3014 65 3013 63ZM1040 73Q1034 68 1023 64Q1012 60 998 59Q984 57 971 58Q958 59 952 60Q946 61 932 65Q919 69 905 75Q892 82 874 92Q856 103 844 111Q832 120 826 125Q820 130 812 137Q805 144 797 152Q790 160 790 162Q789 164 790 166Q791 167 793 168Q795 169 799 169Q804 170 807 172Q810 173 813 176Q816 178 818 182Q820 185 821 189Q822 192 822 198Q822 202 820 214Q818 224 808 254Q798 283 797 287Q795 290 792 291Q789 292 771 296Q754 300 745 303Q736 306 725 312Q714 318 710 321Q707 324 704 327Q701 330 701 332Q701 335 703 336Q706 338 715 337Q724 337 735 338Q746 339 754 341Q762 343 767 346Q773 348 774 350Q775 352 775 353Q775 355 770 372Q764 390 746 439Q727 488 719 506Q712 524 706 535Q699 545 695 552Q690 558 682 566Q675 573 668 580Q660 586 659 588Q658 590 658 591Q658 593 659 594Q660 595 670 599Q679 603 688 609Q697 615 703 621Q709 626 714 633Q719 640 721 642Q723 644 725 644Q727 644 729 643Q731 643 746 631Q762 620 804 593Q846 566 853 560Q859 555 860 553Q860 551 859 549Q859 548 851 544Q844 540 840 535Q836 531 834 526Q833 522 833 515Q833 509 836 494Q839 478 851 439Q863 399 867 387Q871 375 872 373Q873 371 875 370Q877 369 879 369Q881 369 886 370Q892 371 909 376Q926 381 950 391Q974 400 977 402Q980 404 982 406Q985 408 985 410Q986 412 987 418Q989 424 994 463Q1000 502 1003 524Q1007 547 1008 552Q1010 558 1014 566Q1018 574 1022 581Q1027 587 1034 593Q1041 599 1048 604Q1056 608 1060 610Q1066 612 1067 612Q1069 612 1071 611Q1073 610 1091 589Q1110 568 1132 547Q1153 527 1156 524Q1158 521 1159 519Q1159 517 1158 515Q1157 513 1150 511Q1142 508 1140 506Q1137 504 1135 501Q1133 499 1131 494Q1128 489 1126 480Q1123 472 1116 428Q1108 385 1096 297Q1084 209 1080 170Q1075 130 1074 124Q1073 117 1070 110Q1068 104 1064 97Q1060 90 1053 84Q1047 77 1040 73ZM939 182Q941 181 942 181Q944 181 945 182Q946 183 949 187Q952 191 955 198Q958 206 961 216Q964 228 966 240Q968 252 971 278Q974 304 974 313Q974 321 974 322Q973 323 972 324Q971 324 964 324Q957 324 936 318Q915 313 908 310Q901 308 900 307Q898 306 898 304Q897 303 898 296Q899 289 913 247Q927 206 931 196Q936 186 937 184Q938 182 939 182ZM1216 58Q1206 60 1200 63Q1194 66 1186 70Q1180 74 1172 81Q1165 88 1163 91Q1162 93 1162 95Q1163 96 1164 97Q1165 98 1170 99Q1175 100 1178 101Q1182 103 1187 107Q1192 112 1196 118Q1199 124 1200 127Q1202 131 1202 137Q1203 142 1204 155Q1204 168 1203 174Q1203 181 1203 192Q1203 204 1203 216Q1203 229 1203 234Q1204 238 1203 244Q1203 250 1205 308Q1206 368 1206 442Q1206 518 1205 520Q1205 524 1204 526Q1202 528 1183 552Q1163 575 1160 579Q1158 583 1158 585Q1158 587 1159 589Q1160 590 1162 591Q1164 591 1173 588Q1182 584 1191 582Q1200 580 1208 579Q1216 578 1224 578Q1232 578 1250 582Q1268 586 1305 597Q1343 608 1355 611Q1368 613 1372 613Q1376 613 1379 613Q1382 612 1390 608Q1398 604 1409 596Q1420 587 1437 570Q1454 554 1464 541Q1474 528 1480 518Q1487 508 1491 498Q1495 488 1496 484Q1496 481 1495 479Q1493 477 1491 477Q1488 476 1472 482Q1456 487 1445 489Q1434 491 1427 492Q1420 492 1402 492Q1385 492 1374 491Q1364 491 1348 489Q1331 487 1329 486Q1327 485 1326 484Q1325 483 1324 481Q1323 479 1323 476Q1323 472 1323 444Q1324 416 1325 402Q1327 389 1329 368Q1331 348 1332 344Q1333 340 1335 316Q1336 292 1337 275Q1337 259 1337 232Q1336 204 1337 197Q1337 190 1337 176Q1337 162 1338 145Q1339 128 1342 118Q1345 110 1347 102Q1348 94 1350 90Q1352 86 1352 84Q1352 82 1351 81Q1350 79 1349 78Q1347 77 1335 71Q1322 65 1313 63Q1304 61 1286 59Q1269 57 1256 56Q1244 56 1235 56Q1226 56 1216 58ZM3196 57Q3188 53 3186 54Q3184 54 3181 55Q3178 56 3164 66Q3148 76 3140 81Q3131 86 3122 89Q3112 93 3103 94Q3093 95 3076 94Q3058 92 3054 93Q3050 93 3045 97Q3040 100 3029 109Q3018 119 3013 123Q3008 128 3007 130Q3005 133 3005 134Q3005 136 3006 137Q3007 138 3011 139Q3016 139 3018 140Q3020 141 3024 144Q3027 146 3030 148Q3032 151 3035 156Q3037 162 3038 170Q3039 178 3039 267Q3038 356 3039 442Q3040 530 3040 532Q3039 534 3037 538Q3036 540 3032 545Q3027 550 3020 557Q3013 564 3012 566Q3011 567 3011 568Q3011 569 3012 571Q3014 573 3020 575Q3027 577 3032 579Q3037 582 3044 587Q3052 592 3056 596Q3060 600 3066 610Q3073 620 3075 622Q3077 623 3079 623Q3080 623 3083 621Q3085 620 3112 595Q3138 570 3156 556Q3173 542 3175 539Q3177 536 3177 535Q3178 533 3177 532Q3176 531 3170 527Q3163 524 3159 520Q3155 516 3152 512Q3150 508 3149 503Q3148 498 3148 439Q3148 380 3149 376Q3150 373 3152 371Q3154 370 3156 369Q3158 368 3162 368Q3166 368 3170 370Q3173 372 3178 377Q3183 382 3187 389Q3192 396 3197 407Q3201 418 3209 440Q3216 461 3220 472Q3225 484 3231 497Q3238 510 3245 527Q3252 544 3254 548Q3256 551 3266 564Q3277 577 3281 584Q3285 592 3286 597Q3287 602 3286 609Q3286 616 3287 619Q3289 621 3291 621Q3294 622 3298 621Q3302 619 3306 617Q3311 615 3320 609Q3328 604 3344 592Q3360 580 3374 567Q3388 555 3393 550Q3398 545 3399 543Q3400 541 3400 540Q3400 539 3399 538Q3398 537 3392 534Q3386 531 3382 527Q3377 522 3373 518Q3370 514 3367 508Q3363 501 3358 486Q3352 471 3344 452Q3335 434 3332 426Q3329 418 3320 402Q3311 386 3307 379Q3304 371 3303 366Q3302 360 3303 355Q3304 350 3303 348Q3303 346 3299 343Q3296 340 3273 327Q3250 314 3249 313Q3248 312 3249 310Q3251 308 3270 297Q3289 285 3295 281Q3301 276 3306 270Q3312 264 3316 256Q3320 248 3322 243Q3324 238 3325 230Q3327 222 3327 210Q3327 200 3327 191Q3326 183 3323 173Q3320 164 3316 156Q3312 149 3306 141Q3300 133 3295 128Q3290 122 3281 113Q3271 104 3261 97Q3252 89 3244 84Q3236 79 3220 70Q3204 61 3196 57ZM3151 146Q3153 145 3160 148Q3166 150 3178 157Q3190 164 3197 169Q3204 175 3208 178Q3211 182 3213 188Q3214 193 3215 221Q3215 249 3214 254Q3213 260 3211 266Q3209 272 3207 276Q3205 279 3200 285Q3196 291 3187 299Q3178 308 3169 315Q3160 321 3155 324Q3150 326 3149 325Q3147 324 3147 320Q3147 316 3146 241Q3146 166 3147 158Q3147 150 3148 148Q3149 146 3151 146ZM2242 161Q2239 155 2234 147Q2229 138 2223 131Q2216 123 2206 114Q2196 104 2186 96Q2174 88 2162 80Q2150 72 2143 68Q2136 64 2124 59Q2112 54 2102 51Q2092 48 2088 49Q2083 50 2076 53Q2068 57 2049 68Q2030 80 2009 94Q1988 108 1976 118Q1963 128 1952 138Q1941 147 1937 152Q1932 156 1925 166Q1917 175 1916 178Q1915 180 1914 184Q1913 187 1912 251Q1911 314 1906 351Q1901 388 1901 396Q1901 403 1898 438Q1896 472 1895 474Q1894 477 1893 479Q1892 482 1891 483Q1889 484 1887 484Q1885 484 1883 483Q1881 482 1877 479Q1873 475 1867 469Q1862 462 1853 450Q1845 437 1833 420Q1820 403 1812 392Q1803 381 1799 376Q1796 370 1787 355Q1778 340 1772 330Q1765 320 1756 311Q1747 301 1741 296Q1736 291 1730 287Q1724 283 1723 282Q1722 280 1721 279Q1721 277 1722 275Q1722 272 1724 269Q1726 266 1748 242Q1770 217 1787 200Q1803 183 1822 166Q1840 149 1857 132Q1874 114 1877 110Q1880 106 1881 104Q1881 102 1880 100Q1880 99 1878 98Q1876 97 1865 96Q1854 95 1847 92Q1841 90 1834 86Q1828 83 1812 70Q1797 58 1795 57Q1792 57 1790 57Q1788 58 1774 73Q1760 87 1738 104Q1716 122 1715 124Q1715 126 1715 128Q1716 129 1723 133Q1730 136 1732 138Q1735 141 1737 143Q1738 146 1739 148Q1740 150 1740 156Q1740 161 1739 164Q1738 166 1729 178Q1720 190 1697 219Q1674 247 1665 258Q1655 268 1653 270Q1651 271 1650 271Q1649 272 1646 270Q1644 269 1643 268Q1642 267 1641 259Q1641 252 1641 189Q1641 126 1641 123Q1642 119 1643 116Q1645 114 1650 107Q1655 100 1661 93Q1668 87 1669 85Q1670 84 1669 82Q1669 80 1667 78Q1665 76 1644 69Q1623 62 1608 59Q1594 56 1586 55Q1578 54 1572 54Q1565 54 1558 55Q1550 56 1544 57Q1538 59 1531 62Q1524 65 1515 73Q1505 80 1502 83Q1499 87 1498 88Q1497 90 1498 93Q1500 95 1505 97Q1511 100 1515 104Q1519 108 1523 121Q1528 134 1528 150Q1528 167 1528 179Q1527 191 1527 194Q1528 196 1527 204Q1526 212 1527 227Q1528 241 1527 245Q1527 249 1527 253Q1528 257 1528 265Q1528 274 1529 285Q1530 297 1531 330Q1531 362 1532 388Q1532 414 1531 433Q1530 453 1527 489Q1523 524 1521 531Q1519 538 1511 547Q1503 556 1502 558Q1501 559 1502 561Q1502 562 1503 564Q1505 565 1512 567Q1519 569 1526 573Q1532 577 1542 587Q1551 596 1556 605Q1562 613 1563 614Q1565 615 1567 616Q1568 616 1571 615Q1573 614 1582 605Q1591 597 1600 590Q1610 583 1620 577Q1630 571 1640 565Q1650 558 1655 554Q1660 550 1662 547Q1665 543 1666 538Q1668 534 1668 527Q1668 521 1662 504Q1657 486 1654 468Q1651 450 1650 447Q1649 444 1649 438Q1648 434 1645 419Q1642 404 1641 394Q1641 383 1641 374Q1641 365 1641 358Q1642 351 1644 347Q1647 344 1650 343Q1653 342 1655 343Q1657 344 1659 347Q1662 350 1666 356Q1669 363 1674 374Q1679 384 1681 392Q1684 400 1687 416Q1690 432 1692 438Q1694 443 1695 449Q1696 456 1711 491Q1727 526 1732 536Q1738 546 1747 557Q1757 569 1766 582Q1776 596 1776 599Q1777 602 1776 607Q1774 612 1775 613Q1775 615 1776 616Q1777 617 1780 617Q1783 618 1789 616Q1796 615 1802 612Q1808 609 1815 605Q1822 600 1836 592Q1850 583 1865 571Q1879 559 1887 552Q1894 545 1899 542Q1904 539 1909 540Q1914 542 1921 547Q1927 552 1936 559Q1945 566 1955 572Q1965 578 1986 588Q2008 598 2024 604Q2040 609 2051 611Q2062 614 2067 614Q2072 614 2077 612Q2082 610 2097 600Q2113 591 2157 557Q2202 523 2220 508Q2238 493 2240 490Q2243 487 2244 485Q2246 482 2247 475Q2248 468 2249 452Q2249 438 2248 403Q2248 369 2248 279Q2248 188 2246 178Q2245 168 2242 161ZM2057 148Q2060 147 2064 147Q2068 147 2072 149Q2077 151 2084 155Q2090 158 2100 166Q2110 173 2116 179Q2122 184 2124 189Q2126 193 2127 196Q2128 199 2128 230Q2129 262 2129 287Q2128 312 2127 333Q2126 354 2124 369Q2122 383 2121 400Q2119 418 2119 422Q2118 426 2117 444Q2116 464 2115 468Q2115 473 2114 476Q2113 478 2110 482Q2107 485 2104 486Q2101 488 2095 486Q2089 485 2079 479Q2069 473 2063 468Q2056 462 2052 455Q2048 448 2045 440Q2043 432 2042 423Q2042 414 2040 404Q2039 394 2038 383Q2038 372 2034 346Q2030 320 2029 292Q2028 264 2028 223Q2028 181 2030 176Q2032 172 2038 165Q2044 158 2048 153Q2053 149 2057 148ZM2672 77Q2670 75 2657 74Q2645 73 2636 71Q2628 70 2614 65Q2600 61 2584 55Q2568 50 2566 49Q2562 49 2558 51Q2554 52 2543 60Q2532 67 2524 73Q2516 80 2509 86Q2502 93 2502 95Q2501 97 2502 98Q2503 100 2512 103Q2520 107 2525 111Q2529 115 2531 120Q2533 125 2534 131Q2534 137 2531 152Q2528 166 2519 202Q2509 238 2497 291Q2484 344 2481 359Q2478 374 2475 382Q2472 390 2471 391Q2471 392 2470 393Q2469 393 2467 393Q2466 393 2465 391Q2464 389 2462 378Q2459 368 2454 342Q2448 315 2441 282Q2433 248 2420 185Q2407 122 2403 114Q2398 107 2389 96Q2380 84 2377 80Q2374 76 2373 72Q2372 68 2372 64Q2372 60 2372 57Q2373 53 2373 51Q2372 49 2370 47Q2367 46 2360 47Q2354 49 2348 51Q2342 53 2331 58Q2320 63 2305 73Q2290 83 2279 93Q2268 103 2264 107Q2261 111 2260 113Q2260 115 2261 117Q2262 118 2264 119Q2266 120 2271 120Q2276 121 2278 122Q2282 123 2284 125Q2287 127 2291 131Q2294 134 2298 142Q2302 150 2305 163Q2308 176 2313 197Q2317 218 2342 330Q2367 442 2379 500Q2391 559 2392 566Q2392 572 2391 577Q2390 582 2388 586Q2387 589 2381 596Q2375 604 2374 606Q2372 608 2373 610Q2373 612 2374 614Q2376 615 2379 616Q2382 617 2388 617Q2394 617 2408 616Q2422 615 2434 613Q2446 611 2459 606Q2472 602 2482 597Q2492 593 2500 588Q2508 584 2522 574Q2535 564 2543 558Q2550 552 2552 550Q2554 547 2554 546Q2555 544 2554 542Q2554 541 2549 537Q2544 534 2542 531Q2540 528 2540 525Q2539 522 2539 517Q2540 512 2549 472Q2557 432 2568 390Q2578 348 2580 340Q2583 332 2594 286Q2605 240 2620 185Q2635 130 2637 126Q2639 122 2644 115Q2649 108 2661 96Q2672 84 2673 82Q2674 80 2672 77Z");
+        var P = 60, BIG = 8000, TXT = "#e8e1d2", RATIO = GH / GW;
+        var root = document.documentElement, hero = document.getElementById('hero'),
+            wrap = document.getElementById('wrap'), cv = document.getElementById('cv');
+        var main = cv.getContext('2d');
+        var col = "#ece6d8", scale = 1, w = 0, h = 0, dpr = 1, S, B, M, BC, rect = null, dirty = true;
+        var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+        function mk(cw, ch) {
+            var c = document.createElement('canvas');
+            c.width = cw;
+            c.height = ch;
+            return c
+        }
+
+        function rgba(hex, a) {
+            var n = parseInt(hex.slice(1), 16);
+            return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'
+        }
+
+        /* One-time painting of the two static layers: sharp+glow and blurred.
+           Blur uses canvas shadows (shape drawn off-canvas, shadow kept), so it works in every browser. */
+        function paint(g, blurred) {
+            var f = .022 * w, ty = .0538 * w, th = w * RATIO;
+            var els = [
+                {
+                    fill: TXT, glow: col, fn: function () {
+                        g.font = '700 ' + f + 'px Inter,"Helvetica Neue",Arial,sans-serif';
+                        g.textBaseline = 'top';
+                        g.textAlign = 'left';
+                        if ('letterSpacing' in g) g.letterSpacing = (-.01 * f) + 'px';
+                        var x0 = .017 * w, tw = g.measureText('Welcome to').width;
+                        g.fillText('Welcome to', x0, 0);
+                        var cy = 1.6 * f, cx = x0 + tw / 2, gap = .3 * f, sw = 1.2 * f;
+                        g.globalAlpha = .75;
+                        var l = g.createLinearGradient(x0, 0, cx - sw / 2 - gap, 0);
+                        l.addColorStop(0, rgba(TXT, 0));
+                        l.addColorStop(1, rgba(TXT, 1));
+                        g.fillStyle = l;
+                        g.fillRect(x0, cy, cx - sw / 2 - gap - x0, 1);
+                        var r = g.createLinearGradient(cx + sw / 2 + gap, 0, x0 + tw, 0);
+                        r.addColorStop(0, rgba(TXT, 1));
+                        r.addColorStop(1, rgba(TXT, 0));
+                        g.fillStyle = r;
+                        g.fillRect(cx + sw / 2 + gap, cy, x0 + tw - cx - sw / 2 - gap, 1);
+                        g.fillStyle = TXT;
+                        g.save();
+                        g.translate(cx - sw / 2, cy - .3 * f);
+                        g.scale(f * .05, f * .05);
+                        g.fill(new Path2D('M12 1L13.3 5 17.5 6 13.3 7 12 11 10.7 7 6.5 6 10.7 5ZM4 6A1 1 0 1 1 2 6 1 1 0 0 1 4 6ZM22 6A1 1 0 1 1 20 6 1 1 0 0 1 22 6Z'));
+                        g.restore();
+                        g.globalAlpha = 1
+                    }
+                },
+                {
+                    fill: col, glow: col, fn: function () {
+                        g.save();
+                        g.translate(0, ty);
+                        g.scale(w / GW, w / GW);
+                        g.fill(PATH);
+                        g.restore()
+                    }
+                },
+                {
+                    fill: TXT, glow: col, fn: function () {
+                        g.font = 'italic 400 ' + f + 'px Lora,Georgia,"Times New Roman",serif';
+                        g.textBaseline = 'top';
+                        g.textAlign = 'right';
+                        g.fillText('Story , Horror , Crime', w, ty + th + .012 * w + .1 * f)
+                    }
+                }
+            ];
+            els.forEach(function (e, i) {
+                var title = i === 1, passes = blurred
+                    ? [[.0126 * w, .3, 1], [.012 * w, title ? 1 : .9, 1]]
+                    : (title ? [[.0112 * w, .14, 1], [.004 * w, .35, 1], [0, 1, 0]] : [[24, .12, 1], [10, .3, 1], [0, 1, 0]]);
+                passes.forEach(function (p) {
+                    g.save();
+                    g.fillStyle = e.fill;
+                    g.shadowColor = rgba(blurred ? e.fill : e.glow, p[1]);
+                    g.shadowBlur = p[0] * dpr;
+                    if (p[2]) {
+                        g.shadowOffsetX = BIG;
+                        g.translate(-BIG / dpr, 0)
+                    } else {
+                        g.shadowColor = 'transparent'
+                    }
+                    e.fn();
+                    g.restore();
+                });
+            });
+        }
+
+        function build() {
+            w = wrap.clientWidth;
+            h = wrap.clientHeight;
+            if (!w) return;
+            dpr = Math.min(devicePixelRatio || 1, 1.5, 2400 / (w + 2 * P));
+            var cw = Math.ceil((w + 2 * P) * dpr), ch = Math.ceil((h + 2 * P) * dpr);
+            cv.width = cw;
+            cv.height = ch;
+            S = mk(cw, ch);
+            B = mk(cw, ch);
+            M = mk(cw, ch);
+            BC = mk(cw, ch);
+            [S, B].forEach(function (c, i) {
+                var g = c.getContext('2d');
+                g.scale(dpr, dpr);
+                g.translate(P, P);
+                paint(g, i === 1)
+            });
+            rect = wrap.getBoundingClientRect();
+            dirty = true;
+        }
+
+        var bt = 0;
+
+        function scheduleBuild(ms) {
+            clearTimeout(bt);
+            bt = setTimeout(build, ms || 0)
+        }
+
+        /* per-frame: blobs -> mask, then sharp-minus-blobs + blurred-inside-blobs */
+        var BL = [[.1, .8, .08, .3, 17, 1, 0], [.38, .35, .07, .45, 22, -1, 4], [.6, .75, .1, .35, 19, 1, 6],
+            [.85, .55, .09, .5, 24, -1, 12], [.96, .75, .06, .22, 18, 1, 12], [.5, .85, .08, .22, 21, -1, 18]];
+        var mx = 0, my = 0, tx = 0, ty2 = 0, r = 0, tr = 0;
+var snap = true, active = false, last = 0;
+
+// Continuous pointer delay
+var MOVE_DELAY = 180;
+var pointerQueue = [];
+
+
+        function render(t) {
+            var g = M.getContext('2d'), k = dpr;
+            g.setTransform(1, 0, 0, 1, 0, 0);
+            g.clearRect(0, 0, M.width, M.height);
+            g.setTransform(k, 0, 0, k, 0, 0);
+            var th = w * RATIO;
+            for (var i = 0; i < BL.length; i++) {
+                var b = BL[i], a = b[5] * 6.2832 * (t * 0.65 + b[6]) / b[4];
+                var cx = P + w * b[0] + w * .022 * Math.cos(a), cy = P + .0538 * w + th * b[1] + th * .09 * Math.sin(a);
+                g.save();
+                g.translate(cx, cy);
+                g.scale(w * b[2], th * b[3]);
+                var gr = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+                gr.addColorStop(0, '#000');
+                gr.addColorStop(.3, '#000');
+                gr.addColorStop(1, 'rgba(0,0,0,0)');
+                g.fillStyle = gr;
+                g.fillRect(-1, -1, 2, 2);
+                g.restore();
+            }
+            if (r > .5) {
+                var c = g.createRadialGradient(mx + P, my + P, 0, mx + P, my + P, r);
+                c.addColorStop(0, '#000');
+                c.addColorStop(.55, '#000');
+                c.addColorStop(1, 'rgba(0,0,0,0)');
+                g.fillStyle = c;
+                g.fillRect(mx + P - r, my + P - r, 2 * r, 2 * r);
+            }
+            var bg = BC.getContext('2d');
+            bg.globalCompositeOperation = 'copy';
+            bg.drawImage(B, 0, 0);
+            bg.globalCompositeOperation = 'destination-in';
+            bg.drawImage(M, 0, 0);
+            main.globalCompositeOperation = 'copy';
+            main.drawImage(S, 0, 0);
+            main.globalCompositeOperation = 'destination-out';
+            main.drawImage(M, 0, 0);
+            main.globalCompositeOperation = 'source-over';
+            main.drawImage(BC, 0, 0);
+        }
+
+        function tick(now) {
+    requestAnimationFrame(tick);
+
+    if (!S) return;
+
+    var moving = false;
+
+    // Get the pointer position from MOVE_DELAY milliseconds ago
+    if (pointerQueue.length > 0) {
+        var targetTime = now - MOVE_DELAY;
+
+        while (
+            pointerQueue.length > 1 &&
+            pointerQueue[1].time <= targetTime
+        ) {
+            pointerQueue.shift();
+        }
+
+        if (pointerQueue[0].time <= targetTime) {
+            tx = pointerQueue[0].x;
+            ty2 = pointerQueue[0].y;
+
+            if (snap) {
+                mx = tx;
+                my = ty2;
+                snap = false;
+            }
+
+            active = true;
+        }
+    }
+
+    if (active || r > .5) {
+        mx += (tx - mx) * .22;
+        my += (ty2 - my) * .22;
+        r += (tr - r) * .12;
+
+        moving =
+            Math.abs(tx - mx) > .1 ||
+            Math.abs(ty2 - my) > .1 ||
+            Math.abs(tr - r) > .1;
+    }
+
+    if (moving || dirty || (!reduce && now - last > 83)) {
+        last = now;
+        dirty = false;
+        render(reduce ? 0 : now / 1000);
+    }
+}
+
+        requestAnimationFrame(tick);
+
+function move(e) {
+    if (!rect) {
+        rect = wrap.getBoundingClientRect();
+    }
+
+    pointerQueue.push({
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+        time: performance.now()
+    });
+
+    if (pointerQueue.length > 120) {
+        pointerQueue.splice(0, pointerQueue.length - 120);
+    }
+
+    tr = 56;
+    dirty = true;
+}
+
+hero.addEventListener('pointermove', move);
+
+hero.addEventListener('pointerleave', function () {
+    pointerQueue.length = 0;
+    tr = 0;
+    active = false;
+    snap = true;
+    dirty = true;
+});
+        addEventListener('resize', function () {
+            scheduleBuild(150)
+        });
+
+        /* controls */
+        // var input = document.getElementById('color');
+        //
+        // function applyColor(c) {
+        //     col = c;
+        //     input.value = c;
+        //     try {
+        //         localStorage.setItem('walkover-color', c)
+        //     } catch (e) {
+        //     }
+        //     scheduleBuild(30)
+        // }
+        //
+        // try {
+        //     var sc = localStorage.getItem('walkover-color');
+        //     if (sc) col = sc;
+        //     input.value = col
+        // } catch (e) {
+        // }
+        // input.addEventListener('input', function () {
+        //     applyColor(input.value)
+        // });
+        // document.getElementById('picker').addEventListener('click', function (e) {
+        //     var c = e.target.getAttribute && e.target.getAttribute('data-c');
+        //     if (c) applyColor(c)
+        // });
+        // var size = document.getElementById('size'), sizeOut = document.getElementById('sizeOut');
+        //
+        // function setScale(v, rebuild) {
+        //     scale = v / 100;
+        //     root.style.setProperty('--scale', scale);
+        //     size.value = v;
+        //     sizeOut.textContent = v + '%';
+        //     try {
+        //         localStorage.setItem('walkover-size', v)
+        //     } catch (e) {
+        //     }
+        //     if (rebuild) scheduleBuild(120)
+        // }
+        //
+        // size.addEventListener('input', function () {
+        //     setScale(+size.value, true)
+        // });
+        // try {
+        //     var sv = localStorage.getItem('walkover-size');
+        //     if (sv) setScale(+sv, false)
+        // } catch (e) {
+        // }
+        // var bgEl = document.getElementById('bg'), file = document.getElementById('bgfile');
+        // file.addEventListener('change', function () {
+        //     var f = file.files && file.files[0];
+        //     if (!f) return;
+        //     var u = URL.createObjectURL(f);
+        //     bgEl.style.backgroundImage = 'url("' + u + '")';
+        //     bgEl.classList.add('on')
+        // });
+        // document.getElementById('bgclear').addEventListener('click', function () {
+        //     bgEl.classList.remove('on');
+        //     file.value = ''
+        // });
+
+        /* grain tile from a tiny canvas */
+// (function(){var c=mk(128,128),g=c.getContext('2d'),d=g.createImageData(128,128);
+//   for(var i=0;i<d.data.length;i+=4){var v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+//   g.putImageData(d,0,0);document.getElementById('grain').style.backgroundImage='url('+c.toDataURL()+')'})();
+
+        /* build once the (subsetted) fonts are ready */
+        var fl = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 20px Inter', 'Welcome to'), document.fonts.load('italic 20px Lora', 'Story')]) : Promise.resolve();
+        fl.catch(function () {
+        }).then(build);
+    })();
+
+
+</script>
+</body>
+</html>
+
+

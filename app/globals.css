@@ -631,39 +631,104 @@ body {
 }
 
 
-/* WALKOVER CUSTOM CURSOR */
 
-@media (hover: hover) and (pointer: fine) {
-    html,
-    body,
-    body * {
-        cursor: none !important;
-    }
-
-    .walkover-custom-cursor {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 32px;
-        height: 32px;
-        pointer-events: none;
-        z-index: 99999;
-        opacity: 0;
-        will-change: transform;
-    }
-
-    .walkover-custom-cursor img {
-        display: block;
-        width: 32px;
-        height: 32px;
-        pointer-events: none;
-    }
+/* Custom Cursor */
+:root {
+  --cursor-accent: #C5A978;
+  --cursor-size: 1;
+  --cursor-on-accent: #111316;
 }
 
-@media (hover: none), (pointer: coarse) {
-    .walkover-custom-cursor {
-        display: none !important;
-    }
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.cursor-dot {
+  width: calc(8px * var(--cursor-size));
+  height: calc(8px * var(--cursor-size));
+  margin: calc(-4px * var(--cursor-size)) 0 0
+    calc(-4px * var(--cursor-size));
+  background: var(--cursor-accent);
+}
+
+.cursor-ring {
+  width: calc(40px * var(--cursor-size));
+  height: calc(40px * var(--cursor-size));
+  margin: calc(-20px * var(--cursor-size)) 0 0
+    calc(-20px * var(--cursor-size));
+  border: 1.5px solid rgba(244, 244, 245, .55);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--cursor-on-accent);
+  transition:
+    opacity .25s ease,
+    width .35s cubic-bezier(.2,.8,.2,1),
+    height .35s cubic-bezier(.2,.8,.2,1),
+    margin .35s cubic-bezier(.2,.8,.2,1),
+    background .25s,
+    border-color .25s;
+}
+
+.cursor-ring span {
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.cursor-on .cursor-dot,
+.cursor-on .cursor-ring {
+  opacity: 1;
+}
+
+.cursor-link .cursor-ring {
+  width: calc(64px * var(--cursor-size));
+  height: calc(64px * var(--cursor-size));
+  margin: calc(-32px * var(--cursor-size)) 0 0
+    calc(-32px * var(--cursor-size));
+  background: color-mix(in srgb, var(--cursor-accent) 18%, transparent);
+  border-color: var(--cursor-accent);
+}
+
+.cursor-link .cursor-dot {
+  scale: 0
+}
+
+.cursor-label .cursor-ring {
+  width: calc(96px * var(--cursor-size));
+  height: calc(96px * var(--cursor-size));
+  margin: calc(-48px * var(--cursor-size)) 0 0
+    calc(-48px * var(--cursor-size));
+  background: var(--cursor-accent);
+  border-color: var(--cursor-accent);
+}
+
+.cursor-label .cursor-ring span {
+  opacity: 1;
+}
+
+.cursor-label .cursor-dot {
+  scale: 0
+}
+
+.cursor-down .cursor-ring {
+  transform: scale(.8);
 }
 
 
