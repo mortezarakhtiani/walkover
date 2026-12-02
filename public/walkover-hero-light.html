@@ -70,12 +70,15 @@
 }
 
         .wrap {
-            --w: calc(min(88vw, 1400px) * var(--scale));
-            position: relative;
-            z-index: 1;
-            width: var(--w);
-            height: calc(var(--w) * .286)
-        }
+    --w: min(88vw, 1400px);
+    position: relative;
+    z-index: 1;
+    width: calc(var(--w) * var(--scale));
+    aspect-ratio: 3416 / 977;
+    height: auto;
+    margin: 0 auto;
+    flex: none;
+}
 
         #cv {
             position: absolute;
