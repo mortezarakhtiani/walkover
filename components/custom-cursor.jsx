@@ -1,226 +1,230 @@
-
 'use client';
 
 import { useEffect } from 'react';
 
 export default function CustomCursor() {
-  useEffect(() => {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      return;
-    }
-
-    const root = document.documentElement;
-    const body = document.body;
-
-    const dot = document.querySelector('.cursor-dot');
-    const ring = document.querySelector('.cursor-ring');
-    const label = ring?.querySelector('span');
-
-    if (!dot || !ring || !label) return;
-
-    const reduceMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    let mx = -100;
-let my = -100;
-    let rx = mx;
-    let ry = my;
-    let animationId;
-
-    root.classList.add('has-cursor');
-
-    const updatePosition = (x, y) => {
-      mx = x;
-      my = y;
-
-      body.classList.add('cursor-on');
-      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-    };
-
-    const updateHover = (target) => {
-      const element = target?.closest?.(
-        '[data-cursor], a, button, input, textarea, select, [role="button"]'
-      );
-
-      body.classList.remove('cursor-link', 'cursor-label');
-
-      if (!element) return;
-
-      if (element.dataset.cursor) {
-        label.textContent = element.dataset.cursor;
-        body.classList.add('cursor-label');
-      } else {
-        body.classList.add('cursor-link');
-      }
-    };
-
-    const handleMove = (event) => {
-      updatePosition(event.clientX, event.clientY);
-    };
-
-    const handleMouseOver = (event) => {
-      updateHover(event.target);
-    };
-
-    const handleMouseDown = () => {
-      body.classList.add('cursor-down');
-    };
-
-    const handleMouseUp = () => {
-      body.classList.remove('cursor-down');
-    };
-
-    const handleMouseLeave = () => {
-      body.classList.remove('cursor-on');
-    };
-
-    // رویدادهای صفحه اصلی
-    const attachEvents = (doc, coordinateOffset = null) => {
-      const move = (event) => {
-        if (coordinateOffset) {
-          const rect = coordinateOffset.getBoundingClientRect();
-
-          const scaleX = rect.width / coordinateOffset.clientWidth || 1;
-          const scaleY = rect.height / coordinateOffset.clientHeight || 1;
-
-          updatePosition(
-            rect.left + event.clientX * scaleX,
-            rect.top + event.clientY * scaleY
-          );
-        } else {
-          handleMove(event);
+    useEffect(() => {
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            return;
         }
-      };
 
-      doc.addEventListener('mousemove', move);
-      doc.addEventListener('mouseover', handleMouseOver);
-      doc.addEventListener('mousedown', handleMouseDown);
-      doc.addEventListener('mouseup', handleMouseUp);
-      doc.addEventListener('mouseleave', handleMouseLeave);
+        const root = document.documentElement;
+        const body = document.body;
 
-      return () => {
-        doc.removeEventListener('mousemove', move);
-        doc.removeEventListener('mouseover', handleMouseOver);
-        doc.removeEventListener('mousedown', handleMouseDown);
-        doc.removeEventListener('mouseup', handleMouseUp);
-        doc.removeEventListener('mouseleave', handleMouseLeave);
-      };
-    };
+        const dot = document.querySelector('.cursor-dot');
+        const ring = document.querySelector('.cursor-ring');
+        const label = ring?.querySelector('span');
 
-    const detachMain = attachEvents(document);
+        if (!dot || !ring || !label) return;
 
-    // اتصال به iframeهای هم‌دامنه
-    const attachedFrames = new WeakMap();
+        const reduceMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
 
-    const attachIframe = (iframe) => {
-      if (attachedFrames.has(iframe)) return;
+        let mx = -100;
+        let my = -100;
+        let rx = mx;
+        let ry = my;
+        let animationId;
 
-      const onLoad = () => {
-        try {
-          const frameDoc = iframe.contentDocument;
+        root.classList.add('has-cursor');
 
-          if (!frameDoc) return;
+        const updatePosition = (x, y) => {
+            mx = x;
+            my = y;
 
-          const oldDetach = attachedFrames.get(iframe);
-          oldDetach?.();
+            body.classList.add('cursor-on');
+            dot.style.transform = `translate3d(${mx}px, ${my}px, 0) scale(0.8)`;
+        };
 
-          // مخفی کردن نشانگر پیش‌فرض داخل iframe
-          frameDoc.documentElement.classList.add('has-cursor');
+        const updateHover = (target) => {
+            const element = target?.closest?.(
+                '[data-cursor], a, button, input, textarea, select, [role="button"]'
+            );
 
-          let style = frameDoc.getElementById('custom-cursor-style');
+            body.classList.remove('cursor-link', 'cursor-label');
 
-          if (!style) {
-            style = frameDoc.createElement('style');
-            style.id = 'custom-cursor-style';
-            style.textContent = `
-              html.has-cursor,
-              html.has-cursor * {
-                cursor: none !important;
-              }
-            `;
-            frameDoc.head.appendChild(style);
-          }
+            if (!element) return;
 
-          const detach = attachEvents(frameDoc, iframe);
-          attachedFrames.set(iframe, detach);
-        } catch (error) {
-          console.warn('Custom cursor cannot access this iframe:', error);
-        }
-      };
+            if (element.dataset.cursor) {
+                label.textContent = element.dataset.cursor;
+                body.classList.add('cursor-label');
+            } else {
+                body.classList.add('cursor-link');
+            }
+        };
 
-      iframe.addEventListener('load', onLoad);
-      attachedFrames.set(iframe, () => {
-        iframe.removeEventListener('load', onLoad);
-      });
+        const handleMove = (event) => {
+            updatePosition(event.clientX, event.clientY);
+        };
 
-      // اگر iframe قبلاً بارگذاری شده باشد
-      if (iframe.contentDocument?.readyState === 'complete') {
-        onLoad();
-      }
-    };
+        const handleMouseOver = (event) => {
+            updateHover(event.target);
+        };
 
-    const scanIframes = () => {
-      document.querySelectorAll('iframe').forEach(attachIframe);
-    };
+        const handleMouseDown = () => {
+            body.classList.add('cursor-down');
+        };
 
-    scanIframes();
+        const handleMouseUp = () => {
+            body.classList.remove('cursor-down');
+        };
 
-    const observer = new MutationObserver(scanIframes);
+        const handleMouseLeave = () => {
+            body.classList.remove('cursor-on');
+        };
 
-    observer.observe(document.documentElement, {
-      childList: true,
-      subtree: true,
-    });
+        // رویدادهای صفحه اصلی
+        const attachEvents = (doc, coordinateOffset = null) => {
+            const move = (event) => {
+                if (coordinateOffset) {
+                    const rect = coordinateOffset.getBoundingClientRect();
 
-    // انیمیشن حلقه
-    const animate = () => {
-      const k = reduceMotion ? 1 : 0.16;
+                    const scaleX =
+                        rect.width / coordinateOffset.clientWidth || 1;
+                    const scaleY =
+                        rect.height / coordinateOffset.clientHeight || 1;
 
-      rx += (mx - rx) * k;
-      ry += (my - ry) * k;
+                    updatePosition(
+                        rect.left + event.clientX * scaleX,
+                        rect.top + event.clientY * scaleY
+                    );
+                } else {
+                    handleMove(event);
+                }
+            };
 
-      const scale = body.classList.contains('cursor-down')
-        ? ' scale(.8)'
-        : '';
+            doc.addEventListener('mousemove', move);
+            doc.addEventListener('mouseover', handleMouseOver);
+            doc.addEventListener('mousedown', handleMouseDown);
+            doc.addEventListener('mouseup', handleMouseUp);
+            doc.addEventListener('mouseleave', handleMouseLeave);
 
-      ring.style.transform =
-        `translate3d(${rx}px, ${ry}px, 0)${scale}`;
+            return () => {
+                doc.removeEventListener('mousemove', move);
+                doc.removeEventListener('mouseover', handleMouseOver);
+                doc.removeEventListener('mousedown', handleMouseDown);
+                doc.removeEventListener('mouseup', handleMouseUp);
+                doc.removeEventListener('mouseleave', handleMouseLeave);
+            };
+        };
 
-      animationId = requestAnimationFrame(animate);
-    };
+        const detachMain = attachEvents(document);
 
-    animate();
+        // اتصال به iframeهای هم‌دامنه
+        const attachedFrames = new WeakMap();
 
-    window.addEventListener('mousedown', handleMouseDown);
-    window.addEventListener('mouseup', handleMouseUp);
+        const attachIframe = (iframe) => {
+            if (attachedFrames.has(iframe)) return;
 
-    return () => {
-      detachMain();
-      observer.disconnect();
+            const onLoad = () => {
+                try {
+                    const frameDoc = iframe.contentDocument;
 
-      window.removeEventListener('mousedown', handleMouseDown);
-      window.removeEventListener('mouseup', handleMouseUp);
+                    if (!frameDoc) return;
 
-      cancelAnimationFrame(animationId);
+                    const oldDetach = attachedFrames.get(iframe);
+                    oldDetach?.();
 
-      root.classList.remove('has-cursor');
+                    // مخفی کردن نشانگر پیش‌فرض داخل iframe
+                    frameDoc.documentElement.classList.add('has-cursor');
 
-      body.classList.remove(
-        'cursor-on',
-        'cursor-link',
-        'cursor-label',
-        'cursor-down'
-      );
-    };
-  }, []);
+                    let style = frameDoc.getElementById('custom-cursor-style');
 
-  return (
-    <>
-      <div className="cursor-dot" />
-      <div className="cursor-ring">
-        <span />
-      </div>
-    </>
-  );
+                    if (!style) {
+                        style = frameDoc.createElement('style');
+                        style.id = 'custom-cursor-style';
+                        style.textContent = `
+                            html.has-cursor,
+                            html.has-cursor * {
+                                cursor: none !important;
+                            }
+                        `;
+                        frameDoc.head.appendChild(style);
+                    }
+
+                    const detach = attachEvents(frameDoc, iframe);
+                    attachedFrames.set(iframe, detach);
+                } catch (error) {
+                    console.warn(
+                        'Custom cursor cannot access this iframe:',
+                        error
+                    );
+                }
+            };
+
+            iframe.addEventListener('load', onLoad);
+            attachedFrames.set(iframe, () => {
+                iframe.removeEventListener('load', onLoad);
+            });
+
+            // اگر iframe قبلاً بارگذاری شده باشد
+            if (iframe.contentDocument?.readyState === 'complete') {
+                onLoad();
+            }
+        };
+
+        const scanIframes = () => {
+            document.querySelectorAll('iframe').forEach(attachIframe);
+        };
+
+        scanIframes();
+
+        const observer = new MutationObserver(scanIframes);
+
+        observer.observe(document.documentElement, {
+            childList: true,
+            subtree: true,
+        });
+
+        // انیمیشن حلقه
+        const animate = () => {
+            const k = reduceMotion ? 1 : 0.16;
+
+            rx += (mx - rx) * k;
+            ry += (my - ry) * k;
+
+            const scale = body.classList.contains('cursor-down')
+                ? ' scale(0.64)'
+                : ' scale(0.8)';
+
+            ring.style.transform =
+                `translate3d(${rx}px, ${ry}px, 0)${scale}`;
+
+            animationId = requestAnimationFrame(animate);
+        };
+
+        animate();
+
+        window.addEventListener('mousedown', handleMouseDown);
+        window.addEventListener('mouseup', handleMouseUp);
+
+        return () => {
+            detachMain();
+            observer.disconnect();
+
+            window.removeEventListener('mousedown', handleMouseDown);
+            window.removeEventListener('mouseup', handleMouseUp);
+
+            cancelAnimationFrame(animationId);
+
+            root.classList.remove('has-cursor');
+
+            body.classList.remove(
+                'cursor-on',
+                'cursor-link',
+                'cursor-label',
+                'cursor-down'
+            );
+        };
+    }, []);
+
+    return (
+        <>
+            <div className="cursor-dot" />
+            <div className="cursor-ring">
+                <span />
+            </div>
+        </>
+    );
 }

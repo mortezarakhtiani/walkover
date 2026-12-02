@@ -44,41 +44,41 @@
         }
 
         .hero {
-    position: relative;
-    height: 100%;
-    min-height: 360px;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-     /*cursor: none !important;*/
-    background: transparent !important;
-}
+            position: relative;
+            height: 100%;
+            min-height: 360px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            /*cursor: none !important;*/
+            background: transparent !important;
+        }
 
         .bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background-image: url('/images/Vintage.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    opacity: 1;
-}
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-image: url('/images/Vintage.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 1;
+        }
 
-.bg::after {
-    display: none;
-}
+        .bg::after {
+            display: none;
+        }
 
         .wrap {
-    --w: min(88vw, 1400px);
-    position: relative;
-    z-index: 1;
-    width: calc(var(--w) * var(--scale));
-    aspect-ratio: 3416 / 977;
-    height: auto;
-    margin: 0 auto;
-    flex: none;
-}
+            --w: min(88vw, 1400px);
+            position: relative;
+            z-index: 1;
+            width: calc(var(--w) * var(--scale));
+            aspect-ratio: 3416 / 977;
+            height: auto;
+            margin: 0 auto;
+            flex: none;
+        }
 
         #cv {
             position: absolute;
@@ -95,8 +95,8 @@
         /*@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-60px,30px)}40%{transform:translate(40px,-70px)}*/
         /*  60%{transform:translate(70px,50px)}80%{transform:translate(-50px,-40px)}}*/
         .vignette {
-    display: none !important;
-}
+            display: none !important;
+        }
 
         /*@media (prefers-reduced-motion:reduce){.grain{animation:none}}*/
         .picker {
@@ -170,53 +170,53 @@
         }
 
         html,
-body {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  background: transparent !important;
-  background-color: transparent !important;
-}
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            background: transparent !important;
+            background-color: transparent !important;
+        }
 
-.hero,
-.bg,
-.wrap,
-section {
-  background: transparent !important;
-  background-color: transparent !important;
-}
+        .hero,
+        .bg,
+        .wrap,
+        section {
+            background: transparent !important;
+            background-color: transparent !important;
+        }
 
-/* Center the complete title composition */
-.hero {
-    position: relative;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 100%;
-    height: 100%;
-    min-height: 360px;
-    overflow: hidden;
-}
+        /* Center the complete title composition */
+        .hero {
+            position: relative;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            overflow: hidden;
+        }
 
-/* Keep background canvas out of the layout flow */
-#bgcv {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    /*pointer-events: none;*/
-}
+        /* Keep background canvas out of the layout flow */
+        #bgcv {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            /*pointer-events: none;*/
+        }
 
-/* Center the complete logo and text as one unit */
-.wrap {
-    position: relative;
-    z-index: 1;
-    width: min(88vw, 1400px);
-    height: calc(min(88vw, 1400px) * 0.286);
-    margin: 0 auto;
-    flex: 0 1 auto;
-}
+        /* Center the complete logo and text as one unit */
+        .wrap {
+            position: relative;
+            z-index: 1;
+            width: min(88vw, 1400px);
+            height: calc(min(88vw, 1400px) * 0.286);
+            margin: 0 auto;
+            flex: 0 1 auto;
+        }
     </style>
 </head>
 <body>
@@ -278,6 +278,12 @@ section {
            Blur uses canvas shadows (shape drawn off-canvas, shadow kept), so it works in every browser. */
         function paint(g, blurred) {
             var f = .022 * w, ty = .0538 * w, th = w * RATIO;
+
+            var logoScale = 0.7;
+            var logoX = (w - w * logoScale) / 2;
+
+            var logoLeft = logoX + (44 / GW) * w * logoScale;
+            var logoRight = logoX + (3400 / GW) * w * logoScale;
             var els = [
                 {
                     fill: TXT, glow: col, fn: function () {
@@ -285,7 +291,7 @@ section {
                         g.textBaseline = 'top';
                         g.textAlign = 'left';
                         if ('letterSpacing' in g) g.letterSpacing = (-.01 * f) + 'px';
-                        var x0 = .017 * w, tw = g.measureText('Welcome to').width;
+                        var x0 = logoLeft, tw = g.measureText('Welcome to').width;
                         g.fillText('Welcome to', x0, 0);
                         var cy = 1.6 * f, cx = x0 + tw / 2, gap = .3 * f, sw = 1.2 * f;
                         g.globalAlpha = .75;
@@ -311,21 +317,13 @@ section {
                 {
                     fill: col, glow: col, fn: function () {
                         g.save();
-                        g.translate(0, ty);
-                        g.scale(w / GW, w / GW);
+                        g.translate(logoX, ty);
+                        g.scale((w / GW) * logoScale, (w / GW) * logoScale);
                         g.fill(PATH);
-                        g.restore()
+                        g.restore();
                     }
                 },
-                {
-                    fill: TXT, glow: col, fn: function () {
-                        g.font = 'italic 400 ' + f + 'px Lora,Georgia,"Times New Roman",serif';
-                        g.textBaseline = 'top';
-                        g.textAlign = 'right';
-                        g.fillStyle = '#782B35';
-                        g.fillText('Story , Horror , Crime', w, ty + th + .012 * w + .1 * f)
-                    }
-                }
+
             ];
             els.forEach(function (e, i) {
                 var title = i === 1, passes = blurred
@@ -381,11 +379,11 @@ section {
         var BL = [[.1, .8, .08, .3, 17, 1, 0], [.38, .35, .07, .45, 22, -1, 4], [.6, .75, .1, .35, 19, 1, 6],
             [.85, .55, .09, .5, 24, -1, 12], [.96, .75, .06, .22, 18, 1, 12], [.5, .85, .08, .22, 21, -1, 18]];
         var mx = 0, my = 0, tx = 0, ty2 = 0, r = 0, tr = 0;
-var snap = true, active = false, last = 0;
+        var snap = true, active = false, last = 0;
 
 // Continuous pointer delay
-var MOVE_DELAY = 180;
-var pointerQueue = [];
+        var MOVE_DELAY = 180;
+        var pointerQueue = [];
 
 
         function render(t) {
@@ -427,88 +425,136 @@ var pointerQueue = [];
             main.drawImage(M, 0, 0);
             main.globalCompositeOperation = 'source-over';
             main.drawImage(BC, 0, 0);
+
+
+            // Soft oval halo behind Story text — no rectangular edges
+var f = .022 * w;
+var titleY = .0538 * w;
+var th = w * RATIO;
+var logoScale = 0.7;
+var logoX = (w - w * logoScale) / 2;
+
+var logoRight = logoX + (3400 / GW) * w * logoScale;
+var logoBottom = titleY + th * logoScale;
+
+var storyText = 'Story , Horror , Crime';
+var textX = P + logoRight;
+var textY = P + logoBottom + .01 * w + .1 * f;
+
+main.save();
+main.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+main.font = 'italic 400 ' + f + 'px Lora, Georgia, serif';
+main.textBaseline = 'top';
+main.textAlign = 'right';
+
+var textWidth = main.measureText(storyText).width;
+var centerX = textX - textWidth / 2;
+var centerY = textY + f * 0.55;
+
+main.save();
+main.translate(centerX + textWidth * 0.25, centerY);
+main.scale(textWidth * 1.35, f * 2.5);
+
+var halo = main.createRadialGradient(0, 0, 0, 0, 0, 1);
+halo.addColorStop(0, 'rgba(0,0,0,0.82)');
+halo.addColorStop(0.35, 'rgba(0,0,0,0.62)');
+halo.addColorStop(0.7, 'rgba(0,0,0,0.25)');
+halo.addColorStop(1, 'rgba(0,0,0,0)');
+
+main.fillStyle = halo;
+main.beginPath();
+main.arc(0, 0, 1, 0, Math.PI * 2);
+main.fill();
+main.restore();
+
+main.fillStyle = '#782B35';
+main.fillText(storyText, textX, textY);
+
+main.restore();
+
         }
 
         function tick(now) {
-    requestAnimationFrame(tick);
+            requestAnimationFrame(tick);
 
-    if (!S) return;
+            if (!S) return;
 
-    var moving = false;
+            var moving = false;
 
-    // Get the pointer position from MOVE_DELAY milliseconds ago
-    if (pointerQueue.length > 0) {
-        var targetTime = now - MOVE_DELAY;
+            // Get the pointer position from MOVE_DELAY milliseconds ago
+            if (pointerQueue.length > 0) {
+                var targetTime = now - MOVE_DELAY;
 
-        while (
-            pointerQueue.length > 1 &&
-            pointerQueue[1].time <= targetTime
-        ) {
-            pointerQueue.shift();
-        }
+                while (
+                    pointerQueue.length > 1 &&
+                    pointerQueue[1].time <= targetTime
+                    ) {
+                    pointerQueue.shift();
+                }
 
-        if (pointerQueue[0].time <= targetTime) {
-            tx = pointerQueue[0].x;
-            ty2 = pointerQueue[0].y;
+                if (pointerQueue[0].time <= targetTime) {
+                    tx = pointerQueue[0].x;
+                    ty2 = pointerQueue[0].y;
 
-            if (snap) {
-                mx = tx;
-                my = ty2;
-                snap = false;
+                    if (snap) {
+                        mx = tx;
+                        my = ty2;
+                        snap = false;
+                    }
+
+                    active = true;
+                }
             }
 
-            active = true;
+            if (active || r > .5) {
+                mx += (tx - mx) * .22;
+                my += (ty2 - my) * .22;
+                r += (tr - r) * .12;
+
+                moving =
+                    Math.abs(tx - mx) > .1 ||
+                    Math.abs(ty2 - my) > .1 ||
+                    Math.abs(tr - r) > .1;
+            }
+
+            if (moving || dirty || (!reduce && now - last > 83)) {
+                last = now;
+                dirty = false;
+                render(reduce ? 0 : now / 1000);
+            }
         }
-    }
-
-    if (active || r > .5) {
-        mx += (tx - mx) * .22;
-        my += (ty2 - my) * .22;
-        r += (tr - r) * .12;
-
-        moving =
-            Math.abs(tx - mx) > .1 ||
-            Math.abs(ty2 - my) > .1 ||
-            Math.abs(tr - r) > .1;
-    }
-
-    if (moving || dirty || (!reduce && now - last > 83)) {
-        last = now;
-        dirty = false;
-        render(reduce ? 0 : now / 1000);
-    }
-}
 
         requestAnimationFrame(tick);
 
-function move(e) {
-    if (!rect) {
-        rect = wrap.getBoundingClientRect();
-    }
+        function move(e) {
+            if (!rect) {
+                rect = wrap.getBoundingClientRect();
+            }
 
-    pointerQueue.push({
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-        time: performance.now()
-    });
+            pointerQueue.push({
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top,
+                time: performance.now()
+            });
 
-    if (pointerQueue.length > 120) {
-        pointerQueue.splice(0, pointerQueue.length - 120);
-    }
+            if (pointerQueue.length > 120) {
+                pointerQueue.splice(0, pointerQueue.length - 120);
+            }
 
-    tr = 56;
-    dirty = true;
-}
+            tr = 56;
+            dirty = true;
+        }
 
-hero.addEventListener('pointermove', move);
+        hero.addEventListener('pointermove', move);
 
-hero.addEventListener('pointerleave', function () {
-    pointerQueue.length = 0;
-    tr = 0;
-    active = false;
-    snap = true;
-    dirty = true;
-});
+        hero.addEventListener('pointerleave', function () {
+            pointerQueue.length = 0;
+            tr = 0;
+            active = false;
+            snap = true;
+            dirty = true;
+        });
         addEventListener('resize', function () {
             scheduleBuild(150)
         });

@@ -185,7 +185,7 @@
 .dark {
     color-scheme: dark;
 
-    --background: #0A0A0A;
+    --background: #111316;
     --foreground: #FAFAFA;
 
     --card: #141414;
@@ -671,7 +671,7 @@ body {
   height: calc(40px * var(--cursor-size));
   margin: calc(-20px * var(--cursor-size)) 0 0
     calc(-20px * var(--cursor-size));
-  border: 1.5px solid rgba(244, 244, 245, .55);
+  border: 1.5px solid #FFFFFF;
   display: grid;
   place-items: center;
   font-size: 12px;
@@ -806,3 +806,11 @@ body {
 }
 
 
+@keyframes scrollHint {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(6px);
+    }
+}
